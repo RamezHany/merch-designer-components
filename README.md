@@ -1,0 +1,203 @@
+# merch-designer-components
+
+![Version](https://img.shields.io/badge/version-1.0.1-ffd60a?style=flat-square&labelColor=111111)
+![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=eae2cc)
+
+A reusable React 19 component library extracted from a production merch storefront.
+It packages four interactive "designer" features that focus on drawing on, sticking to, and
+viewing products:
+
+| Export | Feature | Summary |
+|---|---|---|
+| `Hero` | `hero-design-canvas` | Floating product layers with pointer parallax, drag-and-throw springs, smart alignment guides, and an inspector. |
+| `Stickers` | `drag-drop-configurator` | Drag stickers onto a laptop lid with undo/reset, keyboard shortcuts, and an on-lid counter. |
+| `Mug` | `product-3d-viewer` | Scroll-driven, draggable 3D product (Three.js) with a color-configurable wrap texture and photo fallback. |
+| `Hoodie` | `product-360-viewer` | 360 degree turn-around video, color crossfade, and a draggable "selection" playground. |
+| `CartProvider` | Root context wrapper | Composed cart provider for `Stickers`, `Mug`, and `Hoodie`. |
+
+The components are written in plain JSX (JavaScript), like the source project, and are built
+with Vite into ESM, CJS, CSS, and TypeScript declarations (`dist/`). Each feature folder keeps
+its own copies of the small shared modules (`assets.js`, `cart.jsx`, `data.js`, `scroll.js`,
+`Buy.jsx`) so the folders stay self-contained.
+
+## Install
+
+Install from the GitHub Release tarball (recommended) or directly from the Git tag:
+
+```bash
+npm install https://github.com/RamezHany/merch-designer-components/releases/download/v1.0.1/merch-designer-components-1.0.1.tgz
+```
+
+Or via Git:
+
+```bash
+npm install github:RamezHany/merch-designer-components#v1.0.1
+```
+
+Peer dependencies: `react` (`^19.0.0`) and `react-dom` (`^19.0.0`). Runtime dependencies
+(`gsap`, `lenis`, `three`) are installed automatically with the package.
+
+## Documentation site
+
+An interactive Vite + React documentation and showcase site lives in [`docs/`](docs/):
+
+- **Overview**: Install instructions and root-import usage.
+- **Live component pages**: Interactive full-width demos, props tables, copyable code snippets,
+  and requirement notes for `Hero`, `Stickers`, `Mug`, and `Hoodie`.
+
+Run it locally or build it for static hosting:
+
+```bash
+npm install --prefix docs
+npm run docs:dev
+npm run docs:build
+```
+
+## Components and props
+
+### `Hero`
+
+An interactive hero / "live design canvas". Floating product layers follow the pointer with
+parallax and react to scroll; layers can be grabbed and thrown with spring physics, snap to
+selection, and show alignment guides.
+
+Props:
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `ready` | `boolean` | No | Gates the intro animation. Pass `true` once any preloader has finished. |
+
+```jsx
+import { Hero } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<Hero ready={true} />
+```
+
+### `Stickers`
+
+Drag-and-drop sticker placement on a laptop lid. Supports responsive layouts, undo (`Cmd/Ctrl+Z`),
+reset (`Escape`), buy (`Enter`), and an on-lid counter.
+
+Props: none.
+
+```jsx
+import { Stickers, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<CartProvider>
+  <Stickers />
+</CartProvider>
+```
+
+### `Mug`
+
+A scroll-driven, draggable 3D mug built with Three.js. The printed "context window" bar fills as
+the page scrolls, the mug turns to reveal the logo, and color changes rebuild the wrap texture.
+Falls back to a static image if WebGL/Three.js fails.
+
+Props: none.
+
+```jsx
+import { Mug, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<CartProvider>
+  <Mug />
+</CartProvider>
+```
+
+### `Hoodie`
+
+A product media block with a `360 degree` button that plays a turn-around video, color swatches
+that crossfade still images, and an interactive "selection playground" that springs back on
+release.
+
+Props: none.
+
+```jsx
+import { Hoodie, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<CartProvider>
+  <Hoodie />
+</CartProvider>
+```
+
+## Full example
+
+`Hero` has no cart dependency. Wrapping the app in the root `CartProvider` provides cart state
+for `Stickers`, `Mug`, and `Hoodie` in one place:
+
+```jsx
+import {
+  Hero,
+  Stickers,
+  Mug,
+  Hoodie,
+  CartProvider,
+} from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+export default function Store() {
+  return (
+    <CartProvider>
+      <Hero ready={true} />
+      <Hoodie />
+      <Mug />
+      <Stickers />
+    </CartProvider>
+  )
+}
+```
+
+Legacy deep subpath imports (such as `merch-designer-components/drag-drop-configurator/lib/cart.jsx`
+or `merch-designer-components/product-360-viewer`) remain supported via `package.json` `exports`.
+
+## Styles
+
+Import the bundled design-system stylesheet once at your app entry point:
+
+```jsx
+import 'merch-designer-components/styles.css'
+```
+
+Per-folder stylesheet paths (for example `merch-designer-components/product-360-viewer/styles.css`)
+also resolve to the bundled stylesheet. The stylesheet expects font files at `../assets/fonts/`
+(falls back to system sans/monospace fonts if absent).
+
+## Assets
+
+The components load artwork, video, and SVGs from a top-level `/assets` folder through Vite's
+`import.meta.glob` (see each folder's `lib/assets.js`). Assets are not bundled in this package;
+provide them in your project or adapt `assets.js` to your own paths. Required assets:
+
+- `Hero`: `cutouts/{tee,hoodie,mug}.webp` and `print/sticker-{aaa,key-enter,key-cmdz,typing}.svg`.
+- `Stickers`: `print/sticker-{key-cmdz,key-esc,key-enter,typing,skeleton,aaa}.svg`.
+- `Mug`: `brand/logo-mark.svg` and `products/mug-{matte-black,white,yellow}.webp`.
+- `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp`, and `video/hoodie-turn.mp4` (poster is `video/hoodie-turn-poster.webp`).
+
+## Build
+
+```bash
+npm install
+npm run build
+```
+
+The build emits ESM (`dist/index.js`), CJS (`dist/index.cjs`), CSS (`dist/styles.css`),
+TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `react`,
+`react-dom`, `three`, `gsap`, and `lenis` are kept external and not bundled.
+
+## Notes and limitations
+
+- Each feature folder keeps its own copy of the cart context (`lib/cart.jsx`), composed together
+  by the root `CartProvider`. The copies are identical in logic and share the same `localStorage`
+  key, so they stay consistent across page reloads, though they do not live-sync across separate
+  feature contexts within a single session.
+- Assets are not included in the published package (see "Assets" above); sample placeholder assets
+  are provided in `docs/assets/` for the documentation showcase.
+- UI copy in the components uses neutral English demo content (Demo Store).
+
+## License
+
+[MIT](LICENSE)

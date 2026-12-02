@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install library dependencies
+        run: npm ci
+
+      - name: Install docs dependencies
+        run: npm ci --prefix docs
+
+      - name: Build library
+        run: npm run build
+
+      - name: Build docs showcase
+        run: npm run docs:build
+
+      - name: Pack npm tarball
+        run: npm pack
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TGZ=$(ls merch-designer-components-*.tgz | head -n 1)
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$TGZ" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "$TGZ" \
+              --title "${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

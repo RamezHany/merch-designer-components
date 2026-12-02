@@ -1,0 +1,104 @@
+{
+  "name": "merch-designer-components",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Reusable React designer components extracted from a production merch storefront.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RamezHany/merch-designer-components.git"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./hero-design-canvas": {
+      "types": "./dist/hero-design-canvas/index.d.ts",
+      "import": "./dist/hero-design-canvas/index.js",
+      "require": "./dist/hero-design-canvas/index.cjs"
+    },
+    "./hero-design-canvas/components/Hero.jsx": {
+      "types": "./dist/hero-design-canvas/index.d.ts",
+      "import": "./dist/hero-design-canvas/index.js",
+      "require": "./dist/hero-design-canvas/index.cjs"
+    },
+    "./hero-design-canvas/styles.css": "./dist/styles.css",
+    "./drag-drop-configurator": {
+      "types": "./dist/drag-drop-configurator/index.d.ts",
+      "import": "./dist/drag-drop-configurator/index.js",
+      "require": "./dist/drag-drop-configurator/index.cjs"
+    },
+    "./drag-drop-configurator/components/Stickers.jsx": {
+      "types": "./dist/drag-drop-configurator/index.d.ts",
+      "import": "./dist/drag-drop-configurator/index.js",
+      "require": "./dist/drag-drop-configurator/index.cjs"
+    },
+    "./drag-drop-configurator/lib/cart.jsx": {
+      "types": "./dist/drag-drop-configurator/lib/cart.d.ts",
+      "import": "./dist/drag-drop-configurator/lib/cart.js",
+      "require": "./dist/drag-drop-configurator/lib/cart.cjs"
+    },
+    "./drag-drop-configurator/styles.css": "./dist/styles.css",
+    "./product-3d-viewer": {
+      "types": "./dist/product-3d-viewer/index.d.ts",
+      "import": "./dist/product-3d-viewer/index.js",
+      "require": "./dist/product-3d-viewer/index.cjs"
+    },
+    "./product-3d-viewer/components/Mug.jsx": {
+      "types": "./dist/product-3d-viewer/index.d.ts",
+      "import": "./dist/product-3d-viewer/index.js",
+      "require": "./dist/product-3d-viewer/index.cjs"
+    },
+    "./product-3d-viewer/lib/cart.jsx": {
+      "types": "./dist/product-3d-viewer/lib/cart.d.ts",
+      "import": "./dist/product-3d-viewer/lib/cart.js",
+      "require": "./dist/product-3d-viewer/lib/cart.cjs"
+    },
+    "./product-3d-viewer/styles.css": "./dist/styles.css",
+    "./product-360-viewer": {
+      "types": "./dist/product-360-viewer/index.d.ts",
+      "import": "./dist/product-360-viewer/index.js",
+      "require": "./dist/product-360-viewer/index.cjs"
+    },
+    "./product-360-viewer/components/Hoodie.jsx": {
+      "types": "./dist/product-360-viewer/index.d.ts",
+      "import": "./dist/product-360-viewer/index.js",
+      "require": "./dist/product-360-viewer/index.cjs"
+    },
+    "./product-360-viewer/lib/cart.jsx": {
+      "types": "./dist/product-360-viewer/lib/cart.d.ts",
+      "import": "./dist/product-360-viewer/lib/cart.js",
+      "require": "./dist/product-360-viewer/lib/cart.cjs"
+    },
+    "./product-360-viewer/styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "vite build",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.27",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.3.8"
+  }
+}
