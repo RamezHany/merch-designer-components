@@ -1,6 +1,9 @@
 # merch-designer-components
 
-A private, reusable React component library extracted from the Yehia Tech merch storefront.
+![Version](https://img.shields.io/badge/version-1.0.0-ffd60a?style=flat-square&labelColor=111111)
+![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=eae2cc)
+
+A reusable React 19 component library extracted from the Yehia Tech merch storefront.
 It packages four interactive "designer" features that focus on drawing on, sticking to, and
 viewing products:
 
@@ -10,22 +13,45 @@ viewing products:
 | `Stickers` | `drag-drop-configurator` | Drag stickers onto a laptop lid with undo/reset, keyboard shortcuts, and an on-lid counter. |
 | `Mug` | `product-3d-viewer` | Scroll-driven, draggable 3D product (Three.js) with a color-configurable wrap texture and photo fallback. |
 | `Hoodie` | `product-360-viewer` | 360 degree turn-around video, color crossfade, and a draggable "selection" playground. |
+| `CartProvider` | Root context wrapper | Composed cart provider for `Stickers`, `Mug`, and `Hoodie`. |
 
 The components are written in plain JSX (JavaScript), like the source project, and are built
-with Vite. Each feature folder is copied verbatim and keeps its own copies of the small shared
-modules (`assets.js`, `cart.jsx`, `data.js`, `scroll.js`, `Buy.jsx`) so the folders stay
-self-contained.
+with Vite into ESM, CJS, CSS, and TypeScript declarations (`dist/`). Each feature folder keeps
+its own copies of the small shared modules (`assets.js`, `cart.jsx`, `data.js`, `scroll.js`,
+`Buy.jsx`) so the folders stay self-contained.
 
 ## Install
 
-The library is private, so install it from Git rather than the npm registry:
+Install from the GitHub Release tarball (recommended) or directly from the Git tag:
 
 ```bash
-npm install <your-git-url>
+npm install https://github.com/RamezHany/merch-designer-components/releases/download/v1.0.0/merch-designer-components-1.0.0.tgz
 ```
 
-The runtime dependencies are declared in `package.json` and are the same versions used by the
-source project: `react`, `react-dom`, `gsap`, `lenis`, and `three`.
+Or via Git:
+
+```bash
+npm install github:RamezHany/merch-designer-components#v1.0.0
+```
+
+Peer dependencies: `react` (`^19.0.0`) and `react-dom` (`^19.0.0`). Runtime dependencies
+(`gsap`, `lenis`, `three`) are installed automatically with the package.
+
+## Documentation site
+
+An interactive Vite + React documentation and showcase site lives in [`docs/`](docs/):
+
+- **Overview**: Install instructions and root-import usage.
+- **Live component pages**: Interactive full-width demos, props tables, copyable code snippets,
+  and requirement notes for `Hero`, `Stickers`, `Mug`, and `Hoodie`.
+
+Run it locally or build it for static hosting:
+
+```bash
+npm install --prefix docs
+npm run docs:dev
+npm run docs:build
+```
 
 ## Components and props
 
@@ -43,6 +69,7 @@ Props:
 
 ```jsx
 import { Hero } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
 
 <Hero ready={true} />
 ```
@@ -55,8 +82,8 @@ reset (`Escape`), buy (`Enter`), and an on-lid counter.
 Props: none.
 
 ```jsx
-import { Stickers } from 'merch-designer-components'
-import { CartProvider } from 'merch-designer-components/drag-drop-configurator/lib/cart.jsx'
+import { Stickers, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
 
 <CartProvider>
   <Stickers />
@@ -72,8 +99,8 @@ Falls back to a static image if WebGL/Three.js fails.
 Props: none.
 
 ```jsx
-import { Mug } from 'merch-designer-components'
-import { CartProvider } from 'merch-designer-components/product-3d-viewer/lib/cart.jsx'
+import { Mug, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
 
 <CartProvider>
   <Mug />
@@ -89,8 +116,8 @@ release.
 Props: none.
 
 ```jsx
-import { Hoodie } from 'merch-designer-components'
-import { CartProvider } from 'merch-designer-components/product-360-viewer/lib/cart.jsx'
+import { Hoodie, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
 
 <CartProvider>
   <Hoodie />
@@ -99,42 +126,45 @@ import { CartProvider } from 'merch-designer-components/product-360-viewer/lib/c
 
 ## Full example
 
-`Hero` has no cart dependency. `Stickers`, `Mug`, and `Hoodie` each read the cart through their
-own copy of the cart context, so wrap each one in its matching `CartProvider` (the providers can
-be nested):
+`Hero` has no cart dependency. Wrapping the app in the root `CartProvider` provides cart state
+for `Stickers`, `Mug`, and `Hoodie` in one place:
 
 ```jsx
-import { Hero, Stickers, Mug, Hoodie } from 'merch-designer-components'
-import { CartProvider as StickersCart } from 'merch-designer-components/drag-drop-configurator/lib/cart.jsx'
-import { CartProvider as MugCart } from 'merch-designer-components/product-3d-viewer/lib/cart.jsx'
-import { CartProvider as HoodieCart } from 'merch-designer-components/product-360-viewer/lib/cart.jsx'
+import {
+  Hero,
+  Stickers,
+  Mug,
+  Hoodie,
+  CartProvider,
+} from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
 
 export default function Store() {
   return (
-    <HoodieCart>
-      <MugCart>
-        <StickersCart>
-          <Hero ready />
-          <Hoodie />
-          <Mug />
-          <Stickers />
-        </StickersCart>
-      </MugCart>
-    </HoodieCart>
+    <CartProvider>
+      <Hero ready={true} />
+      <Hoodie />
+      <Mug />
+      <Stickers />
+    </CartProvider>
   )
 }
 ```
 
+Legacy deep subpath imports (such as `merch-designer-components/drag-drop-configurator/lib/cart.jsx`
+or `merch-designer-components/product-360-viewer`) remain supported via `package.json` `exports`.
+
 ## Styles
 
-Each feature folder contains a `styles.css` that is a full copy of the design-system CSS (the four
-copies are identical). Import one of them once in your app:
+Import the bundled design-system stylesheet once at your app entry point:
 
 ```jsx
-import 'merch-designer-components/product-360-viewer/styles.css'
+import 'merch-designer-components/styles.css'
 ```
 
-The stylesheet expects the fonts at `../assets/fonts/` (see below).
+Per-folder stylesheet paths (for example `merch-designer-components/product-360-viewer/styles.css`)
+also resolve to the bundled stylesheet. The stylesheet expects font files at `../assets/fonts/`
+(falls back to system sans/monospace fonts if absent).
 
 ## Assets
 
@@ -145,7 +175,7 @@ provide them in your project or adapt `assets.js` to your own paths. Required as
 - `Hero`: `cutouts/{tee,hoodie,mug}.webp` and `print/sticker-{aaa,key-enter,key-cmdz,typing}.svg`.
 - `Stickers`: `print/sticker-{key-cmdz,key-esc,key-enter,typing,skeleton,aaa}.svg`.
 - `Mug`: `brand/logo-mark.svg` and `products/mug-{matte-black,white,yellow}.webp`.
-- `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp`, and `video/hoodie-turn.{mp4,png}` (poster is `video/hoodie-turn-poster.webp`).
+- `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp`, and `video/hoodie-turn.mp4` (poster is `video/hoodie-turn-poster.webp`).
 
 ## Build
 
@@ -154,13 +184,20 @@ npm install
 npm run build
 ```
 
-The build emits an ES module bundle at `dist/index.js`. `react`, `react-dom`, `three`, `gsap`,
-and `lenis` are kept as external dependencies, not bundled.
+The build emits ESM (`dist/index.js`), CJS (`dist/index.cjs`), CSS (`dist/styles.css`),
+TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `react`,
+`react-dom`, `three`, `gsap`, and `lenis` are kept external and not bundled.
 
 ## Notes and limitations
 
-- Each feature folder ships its own copy of the cart context (`lib/cart.jsx`). The copies are
-  identical in logic and share the same `localStorage` key, so they stay consistent across page
-  reloads, but they do not live-sync with each other within a single session.
-- Assets are not included (see "Assets" above).
+- Each feature folder keeps its own copy of the cart context (`lib/cart.jsx`), composed together
+  by the root `CartProvider`. The copies are identical in logic and share the same `localStorage`
+  key, so they stay consistent across page reloads, though they do not live-sync across separate
+  feature contexts within a single session.
+- Assets are not included in the published package (see "Assets" above); sample placeholder assets
+  are provided in `docs/assets/` for the documentation showcase.
 - UI copy in the components is Arabic, matching the original storefront.
+
+## License
+
+[MIT](LICENSE)
