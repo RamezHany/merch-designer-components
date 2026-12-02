@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333 373" fill="none">
+  <rect x="14" y="14" width="305" height="345" rx="40" fill="#111111" stroke="#111111" stroke-width="10"/>
+  <rect x="44" y="48" width="245" height="150" rx="20" fill="#FFD60A"/>
+  <text x="166.5" y="146" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="800" font-size="82" fill="#111111">AAA</text>
+  <text x="166.5" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="40" fill="#FBF8EE">21 : 1</text>
+</svg>
