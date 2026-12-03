@@ -279,7 +279,7 @@ export default function Hero({ ready }) {
 
         <div className="peer" ref={peer} aria-hidden="true">
           <svg viewBox="0 0 20 22" width="20" height="22">
-            <path d="M2 2l15 8.2-6.6 1.5L7.6 19z" fill="#FFD60A" stroke="#111" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M2 2l15 8.2-6.6 1.5L7.6 19z" fill="#2E7CFF" stroke="#111" strokeWidth="1.6" strokeLinejoin="round" />
           </svg>
           <span>Alex</span>
         </div>

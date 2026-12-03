@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 313" fill="none">
   <rect x="14" y="14" width="285" height="285" rx="44" fill="#FBF8EE" stroke="#111111" stroke-width="12"/>
-  <rect x="28" y="28" width="257" height="240" rx="32" fill="#FFD60A" stroke="#111111" stroke-width="8"/>
+  <rect x="28" y="28" width="257" height="240" rx="32" fill="#2E7CFF" stroke="#111111" stroke-width="8"/>
   <text x="156.5" y="168" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="78" fill="#111111">⌘Z</text>
 </svg>

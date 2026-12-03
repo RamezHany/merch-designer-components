@@ -12,7 +12,7 @@ const BAR = { x0: 0.085, x1: 0.415, y: 0.53, h: 56 / TEX_H } // centred on 0.25,
 const LOGO_X = 0.75 // the opposite side
 const TEX_OFFSET = 0.25
 
-const INK = { yellow: '#FFD60A', black: '#111111' }
+const INK = { accent: '#2E7CFF', black: '#111111' }
 
 function logoImage(color) {
   return new Promise((resolve) => {
@@ -106,7 +106,7 @@ export function createMugScene(canvas, firstColor) {
     inner: new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0, side: THREE.BackSide }),
     innerFloor: new THREE.MeshStandardMaterial({ roughness: 0.6 }),
     coffee: new THREE.MeshStandardMaterial({ color: 0x2a1708, roughness: 0.18, metalness: 0.1 }),
-    ink: new THREE.MeshBasicMaterial({ color: 0xffd60a }),
+    ink: new THREE.MeshBasicMaterial({ color: 0x2e7cff }),
   }
 
   const mug = new THREE.Group()

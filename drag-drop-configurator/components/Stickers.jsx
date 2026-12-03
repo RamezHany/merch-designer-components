@@ -183,7 +183,7 @@ export default function Stickers() {
         <button className={`key${downKey === 'esc' ? ' is-down' : ''}`} onClick={reset} data-cursor="Reset">
           <kbd>Esc</kbd> Reset
         </button>
-        <button className={`key key--yellow${downKey === 'enter' ? ' is-down' : ''}`} onClick={buy} data-cursor="Add">
+        <button className={`key key--accent${downKey === 'enter' ? ' is-down' : ''}`} onClick={buy} data-cursor="Add">
           <kbd>Enter</kbd> Add pack to cart · <span style={{ fontFamily: 'var(--f-mono)' }}>{p.price} {CURRENCY}</span>
         </button>
         <span className="keys__count">{onLid} / 6 on the lid</span>

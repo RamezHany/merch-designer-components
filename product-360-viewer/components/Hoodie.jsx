@@ -5,7 +5,7 @@ import { gsap } from '../lib/scroll.js'
 import Buy from './Buy.jsx'
 
 const p = products.hoodie
-const INK = { yellow: '#FFD60A', black: '#111111' }
+const INK = { accent: '#2E7CFF', black: '#111111' }
 
 // The joke, made touchable: drag a handle and the size label updates, then it springs back.
 function SelectionDemo({ color }) {
@@ -115,7 +115,7 @@ export default function Hoodie() {
             </p>
           </div>
           <SelectionDemo color={picked} />
-          <Buy product={p} color={color} onColor={pick} note="Yellow mark on dark colors, black mark on light colors for high contrast." />
+          <Buy product={p} color={color} onColor={pick} note="Accent-blue mark on dark colors, black mark on light colors for high contrast." />
         </div>
       </div>
     </section>
