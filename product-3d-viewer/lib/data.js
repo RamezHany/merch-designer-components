@@ -14,11 +14,11 @@ export const products = {
     price: 60,
     sizes: SIZES,
     colors: [
-      { id: 'black', name: 'Black', hex: '#141414', ink: 'yellow' },
+      { id: 'black', name: 'Black', hex: '#141414', ink: 'accent' },
       { id: 'white', name: 'White', hex: '#FAFAF7', ink: 'black' },
       { id: 'heather-grey', name: 'Heather Grey', hex: '#B9B9B9', ink: 'black' },
-      { id: 'burgundy', name: 'Burgundy', hex: '#6D1F2C', ink: 'yellow' },
-      { id: 'navy', name: 'Navy', hex: '#1B2A49', ink: 'yellow' },
+      { id: 'burgundy', name: 'Burgundy', hex: '#6D1F2C', ink: 'accent' },
+      { id: 'navy', name: 'Navy', hex: '#1B2A49', ink: 'accent' },
     ],
     image: (c) => `products/hoodie-${c}.webp`,
   },
@@ -30,9 +30,9 @@ export const products = {
     sizes: SIZES,
     colors: [
       { id: 'white', name: 'White', hex: '#FAFAF7', ink: 'black' },
-      { id: 'black', name: 'Black', hex: '#141414', ink: 'yellow' },
+      { id: 'black', name: 'Black', hex: '#141414', ink: 'accent' },
       { id: 'heather-grey', name: 'Heather Grey', hex: '#B9B9B9', ink: 'black' },
-      { id: 'burgundy', name: 'Burgundy', hex: '#6D1F2C', ink: 'yellow' },
+      { id: 'burgundy', name: 'Burgundy', hex: '#6D1F2C', ink: 'accent' },
     ],
     image: (c) => `products/tee-${c}.webp`,
   },
@@ -42,9 +42,9 @@ export const products = {
     file: 'mug.ctx',
     price: 20,
     colors: [
-      { id: 'matte-black', name: 'Matte Black', hex: '#161616', ink: 'yellow', inner: '#161616', rough: 0.82 },
+      { id: 'matte-black', name: 'Matte Black', hex: '#161616', ink: 'accent', inner: '#161616', rough: 0.82 },
       { id: 'white', name: 'White', hex: '#F7F6F1', ink: 'black', inner: '#F7F6F1', rough: 0.28 },
-      { id: 'yellow', name: 'Yellow', hex: '#FFD60A', ink: 'black', inner: '#F7F6F1', rough: 0.45 },
+      { id: 'accent-blue', name: 'Accent Blue', hex: '#2E7CFF', ink: 'black', inner: '#F7F6F1', rough: 0.45 },
     ],
     image: (c) => `products/mug-${c}.webp`,
   },
@@ -53,7 +53,7 @@ export const products = {
     name: 'Sticker Pack',
     file: 'stickers.keys',
     price: 12,
-    colors: [{ id: 'pack', name: '6 Stickers', hex: '#FFD60A', ink: 'black' }],
+    colors: [{ id: 'pack', name: '6 Stickers', hex: '#2E7CFF', ink: 'black' }],
     image: () => 'products/stickers-pack.webp',
   },
 }
@@ -107,7 +107,7 @@ export const faq = [
   },
   {
     q: 'Does the mark color adapt?',
-    a: 'Yes. Dark colors pair with yellow ink and light colors pair with black ink for AAA contrast.',
+    a: 'Yes. Dark colors pair with accent-blue ink and light colors pair with black ink for AAA contrast.',
   },
   {
     q: 'Where do orders ship?',

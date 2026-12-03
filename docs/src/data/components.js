@@ -103,7 +103,7 @@ export default function MugSection() {
       'Must be wrapped in CartProvider.',
       'Scroll-driven sticky stage (320vh tall): scroll down to fill the "context window" bar and rotate the mug, or drag directly on the canvas.',
       'Ensure ancestor containers do not apply overflow: hidden so position: sticky remains active.',
-      'Required /assets files: brand/logo-mark.svg and products/mug-{matte-black,white,yellow}.webp.',
+      'Required /assets files: brand/logo-mark.svg and products/mug-{matte-black,white,accent-blue}.webp.',
     ],
   },
   hoodie: {

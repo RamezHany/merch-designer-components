@@ -1,6 +1,6 @@
 # merch-designer-components
 
-![Version](https://img.shields.io/badge/version-1.0.1-ffd60a?style=flat-square&labelColor=111111)
+![Version](https://img.shields.io/badge/version-1.0.1-2E7CFF?style=flat-square&labelColor=111111)
 ![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=eae2cc)
 
 A reusable React 19 component library extracted from a production merch storefront.
@@ -174,7 +174,7 @@ provide them in your project or adapt `assets.js` to your own paths. Required as
 
 - `Hero`: `cutouts/{tee,hoodie,mug}.webp` and `print/sticker-{aaa,key-enter,key-cmdz,typing}.svg`.
 - `Stickers`: `print/sticker-{key-cmdz,key-esc,key-enter,typing,skeleton,aaa}.svg`.
-- `Mug`: `brand/logo-mark.svg` and `products/mug-{matte-black,white,yellow}.webp`.
+- `Mug`: `brand/logo-mark.svg` and `products/mug-{matte-black,white,accent-blue}.webp`.
 - `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp`, and `video/hoodie-turn.mp4` (poster is `video/hoodie-turn-poster.webp`).
 
 ## Build
