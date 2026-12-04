@@ -1,0 +1,61 @@
+<svg width="1600" height="480" viewBox="0 0 1600 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1600" y2="480" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#010B1F"/>
+    <stop offset=".52" stop-color="#03245C"/>
+    <stop offset="1" stop-color="#02122E"/>
+  </linearGradient>
+  <radialGradient id="glowTR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1408 -48) rotate(90) scale(520 1100)">
+    <stop stop-color="#0049FF" stop-opacity=".38">
+      <animate attributeName="stop-opacity" values=".38;.52;.38" dur="7s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="1" stop-color="#0049FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowBL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-80 552) rotate(90) scale(420 700)">
+    <stop stop-color="#0049FF" stop-opacity=".20"/>
+    <stop offset="1" stop-color="#0049FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ruleGrad" x1="98" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#2E7CFF"/>
+    <stop offset="1" stop-color="#0049FF"/>
+  </linearGradient>
+  <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".09"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="bannerClip"><rect x="26" y="26" width="1548" height="428" rx="18"/></clipPath>
+</defs>
+<rect width="1600" height="480" fill="url(#bgGrad)"/>
+<rect width="1600" height="480" fill="url(#glowTR)"/>
+<rect width="1600" height="480" fill="url(#glowBL)"/>
+<g clip-path="url(#bannerClip)">
+  
+  <g opacity=".16" stroke="#2E7CFF" stroke-width="3">
+    <animateTransform attributeName="transform" type="translate" values="0 0; -26 0; 0 0" dur="11s" repeatCount="indefinite"/>
+    <line x1="1180" y1="-40" x2="1420" y2="520"/>
+    <line x1="1260" y1="-40" x2="1500" y2="520"/>
+    <line x1="1340" y1="-40" x2="1580" y2="520"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-560 0; 1980 0; 1980 0" keyTimes="0; .38; 1" dur="7s" repeatCount="indefinite"/>
+    <rect x="0" y="-60" width="340" height="620" fill="url(#sweepGrad)" transform="skewX(-18)"/>
+  </g>
+</g>
+<rect x="26" y="26" width="1548" height="428" rx="18" stroke="#E6E8ED" stroke-opacity=".16"/>
+<!-- diamond -->
+<svg x="96" y="108" width="196" height="216" viewBox="0 0 273 301">
+  <path d="M136.5 16 250 150.5 136.5 285 23 150.5 136.5 16Zm0 64-56 70.5 56 70.5 56-70.5-56-70.5Z" fill="#E6E8ED"/>
+</svg>
+<text x="340" y="168" font-family="Raleway, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="7" fill="#9EB6E8">RH · REACT 19 COMPONENT LIBRARY</text>
+<text x="336" y="268" font-family="Raleway, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="700" fill="#F2F4F7">merch-designer-components</text>
+<rect x="340" y="304" width="72" height="4" rx="2" fill="url(#ruleGrad)"/>
+<text x="340" y="360" font-family="Raleway, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="4" fill="#F2F4F7">HERO · STICKERS · MUG · HOODIE</text>
+
+<g opacity=".08">
+  <svg x="1180" y="70" width="340" height="360" viewBox="0 0 273 301">
+    <path d="M136.5 16 250 150.5 136.5 285 23 150.5 136.5 16Zm0 64-56 70.5 56 70.5 56-70.5-56-70.5Z" fill="#E6E8ED"/>
+  </svg>
+</g>
+
+</svg>

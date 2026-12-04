@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="merch-designer-components — four interactive React merch designer components"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/RamezHany"><img src="https://img.shields.io/badge/Sponsor-My%20open%20source-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"/></a>
+</p>
+
 # merch-designer-components
 
 ![Version](https://img.shields.io/badge/version-1.0.1-2E7CFF?style=flat-square&labelColor=111111)
