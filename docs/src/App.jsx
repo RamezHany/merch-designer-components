@@ -262,6 +262,22 @@ export default function App() {
                 {item.name}
               </button>
             ))}
+            <a
+              className="docs-action"
+              href="https://github.com/RamezHany/merch-designer-components"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Star on GitHub
+            </a>
+            <a
+              className="docs-action docs-action--sponsor"
+              href="https://github.com/sponsors/RamezHany"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Sponsor
+            </a>
           </div>
         </div>
       </nav>
