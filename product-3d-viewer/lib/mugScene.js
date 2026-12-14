@@ -49,7 +49,18 @@ async function drawWrap(canvas, color) {
   ctx.strokeStyle = ink
   ctx.lineWidth = 8
   ctx.beginPath()
-  ctx.roundRect(x0, y - h / 2, w, h, h / 2)
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(x0, y - h / 2, w, h, h / 2)
+  } else {
+    // Fallback for browsers without CanvasRenderingContext2D.roundRect.
+    const r = h / 2
+    ctx.moveTo(x0 + r, y - h / 2)
+    ctx.arcTo(x0 + w, y - h / 2, x0 + w, y + h / 2, r)
+    ctx.arcTo(x0 + w, y + h / 2, x0, y + h / 2, r)
+    ctx.arcTo(x0, y + h / 2, x0, y - h / 2, r)
+    ctx.arcTo(x0, y - h / 2, x0 + w, y - h / 2, r)
+    ctx.closePath()
+  }
   ctx.stroke()
 
   const logo = await logoImage(ink)
@@ -143,14 +154,18 @@ export function createMugScene(canvas, firstColor) {
   const fillSpan = angle(BAR.x1 - insetU) - fillStart
   const fillH = ((56 - 28) / TEX_H) * H
   const fillY = H / 2 - BAR.y * H
-  const fillMesh = add(new THREE.BufferGeometry(), mats.ink, (m) => (m.position.y = fillY))
+  // Allocate the full arc once. Progress is animated with drawRange instead of
+  // disposing and rebuilding a CylinderGeometry on every animated frame.
+  const fillGeo = new THREE.CylinderGeometry(R + 0.004, R + 0.004, fillH, 64, 1, true, fillStart, fillSpan)
+  const fillCount = fillGeo.index ? fillGeo.index.count : fillGeo.attributes.position.count
+  const fillMesh = add(fillGeo, mats.ink, (m) => (m.position.y = fillY))
   let fillShown = -1
   const setFill = (p) => {
     const v = Math.max(0.0001, Math.min(1, p))
     if (Math.abs(v - fillShown) < 0.002) return
     fillShown = v
-    fillMesh.geometry.dispose()
-    fillMesh.geometry = new THREE.CylinderGeometry(R + 0.004, R + 0.004, fillH, 64, 1, true, fillStart, fillSpan * v)
+    const shown = Math.max(3, Math.floor((fillCount * v) / 3) * 3)
+    fillGeo.setDrawRange(0, shown)
     fillMesh.visible = p > 0.004
   }
 
@@ -176,11 +191,16 @@ export function createMugScene(canvas, firstColor) {
     mats.innerFloor.color.set(color.inner)
     mats.inner.roughness = mats.innerFloor.roughness = color.rough
     mats.ink.color.set(INK[color.ink])
-    drawWrap(wrapCanvas, color).then(() => {
-      if (disposed) return
-      wrap.needsUpdate = true
-      render()
-    })
+    drawWrap(wrapCanvas, color)
+      .then(() => {
+        if (disposed) return
+        wrap.needsUpdate = true
+        render()
+      })
+      .catch((err) => {
+        // Keep the scene usable (plain body color) if the wrap cannot be drawn.
+        console.warn('Mug wrap texture could not be drawn:', err)
+      })
   }
 
   function resize() {
@@ -246,12 +266,19 @@ export function createMugScene(canvas, firstColor) {
     setDrag: (d) => (state.drag = d),
     getDrag: () => state.drag,
     dispose() {
+      if (disposed) return
       disposed = true
       scene.traverse((o) => {
         o.geometry?.dispose()
         if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.map?.dispose(); m.dispose() })
       })
+      // Release the GPU context so repeated mounts (including React StrictMode
+      // remounts) cannot exhaust the browser's WebGL context limit.
+      renderer.forceContextLoss()
       renderer.dispose()
+      rig.clear()
+      scene.clear()
+      wrapCanvas.width = wrapCanvas.height = 1
     },
   }
 }
