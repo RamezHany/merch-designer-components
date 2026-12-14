@@ -5,43 +5,69 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'index.js'
+      - 'package.json'
+      - 'vite.config.js'
+      - 'types/**'
+      - 'shared/**'
+      - 'hero-design-canvas/**'
+      - 'drag-drop-configurator/**'
+      - 'product-3d-viewer/**'
+      - 'product-360-viewer/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
+# Only the Pages deployment needs write scopes; the build job stays read-only.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
+
       - name: Install library dependencies
         run: npm ci
+
       - name: Install docs dependencies
         run: npm ci --prefix docs
+
       - name: Build docs
         working-directory: docs
         run: npx vite build --base=/merch-designer-components/
-      - uses: actions/upload-pages-artifact@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs/dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
