@@ -84,6 +84,8 @@
   "scripts": {
     "prepare": "npm run build",
     "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit -p test/types/tsconfig.json",
+    "pack:check": "node scripts/check-pack.mjs",
     "build": "vite build",
     "docs:dev": "npm --prefix docs run dev",
     "docs:build": "npm --prefix docs run build"
@@ -98,9 +100,11 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
     "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
     "vite": "^8.3.8"
   }
 }

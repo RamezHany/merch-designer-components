@@ -11,6 +11,32 @@ export interface CartProviderProps {
   children?: ReactNode
 }
 
+export interface CartItem {
+  key: string
+  product: string
+  color: string
+  size: string | null
+  qty: number
+}
+
+export interface CartToast {
+  id: number
+  text: string
+}
+
+export interface CartContextValue {
+  items: CartItem[]
+  count: number
+  total: number
+  open: boolean
+  toast: CartToast | null
+  setOpen: (open: boolean) => void
+  add: (product: string, color: string, size?: string | null) => void
+  changeQty: (key: string, delta: number) => void
+  remove: (key: string) => void
+  clear: () => void
+}
+
 /**
  * Interactive hero / live design canvas with floating product layers,
  * pointer parallax, drag-and-throw springs, smart alignment guides, and an inspector.
@@ -36,7 +62,11 @@ export declare function Mug(): ReactElement
 export declare function Hoodie(): ReactElement
 
 /**
- * Root cart provider that wraps consumers with the required cart contexts
- * for `Stickers`, `Mug`, and `Hoodie`.
+ * Single shared cart provider for `Stickers`, `Mug`, and `Hoodie`.
  */
 export declare function CartProvider(props: CartProviderProps): ReactElement
+
+/**
+ * Access the shared cart context. Returns null outside a `CartProvider`.
+ */
+export declare function useCart(): CartContextValue | null
