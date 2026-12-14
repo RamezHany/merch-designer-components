@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -36,4 +36,17 @@ if (missing.length) {
   console.error('Export targets missing from the packed tarball:', missing)
   process.exit(1)
 }
-console.log(`Pack check OK: ${targets.size} export targets present in the tarball`)
+
+function mapFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = `${dir}/${entry.name}`
+    return entry.isDirectory() ? mapFiles(path) : entry.name.endsWith('.map') ? [path.slice(root.length + 1)] : []
+  })
+}
+const maps = mapFiles(`${root}/dist`)
+const unpackedMaps = maps.filter((map) => !packed.has(map))
+if (!maps.length || unpackedMaps.length) {
+  console.error('Sourcemaps missing from the packed tarball:', unpackedMaps.length ? unpackedMaps : 'none found')
+  process.exit(1)
+}
+console.log(`Pack check OK: ${targets.size} export targets and ${maps.length} sourcemaps present in the tarball`)

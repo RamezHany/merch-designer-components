@@ -1,10 +1,27 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
+
+function assertDeclaredTargets() {
+  const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8'))
+  const targets = new Set()
+  const add = (value) => {
+    if (typeof value === 'string' && value.startsWith('./')) targets.add(value.slice(2))
+  }
+  add(pkg.main)
+  add(pkg.module)
+  add(pkg.types)
+  for (const value of Object.values(pkg.exports)) {
+    if (typeof value === 'string') add(value)
+    else if (value && typeof value === 'object') for (const target of Object.values(value)) add(target)
+  }
+  const missing = [...targets].filter((target) => !existsSync(resolve(__dirname, target)))
+  if (missing.length) throw new Error(`Build output is missing declared package targets: ${missing.join(', ')}`)
+}
 
 function copyTypesPlugin() {
   const map = [
@@ -22,11 +39,12 @@ function copyTypesPlugin() {
     closeBundle() {
       for (const [src, dest] of map) {
         const srcPath = resolve(__dirname, src)
-        if (!existsSync(srcPath)) continue
+        if (!existsSync(srcPath)) throw new Error(`Mapped declaration file is missing: ${src}`)
         const destPath = resolve(__dirname, dest)
         mkdirSync(dirname(destPath), { recursive: true })
         copyFileSync(srcPath, destPath)
       }
+      assertDeclaredTargets()
     },
   }
 }
@@ -34,6 +52,7 @@ function copyTypesPlugin() {
 export default defineConfig({
   plugins: [react(), copyTypesPlugin()],
   build: {
+    sourcemap: true,
     cssCodeSplit: false,
     lib: {
       entry: {

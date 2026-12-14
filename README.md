@@ -177,8 +177,8 @@ import 'merch-designer-components/styles.css'
 ```
 
 Per-folder stylesheet paths (for example `merch-designer-components/product-360-viewer/styles.css`)
-also resolve to the bundled stylesheet. The stylesheet expects font files at `../assets/fonts/`
-(falls back to system sans/monospace fonts if absent).
+also resolve to the bundled stylesheet. It uses a system font stack (no font files are shipped or
+fetched).
 
 ## Assets
 
