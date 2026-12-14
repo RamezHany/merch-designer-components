@@ -9,7 +9,7 @@
 
 # merch-designer-components
 
-![Version](https://img.shields.io/badge/version-1.0.1-2E7CFF?style=flat-square&labelColor=111111)
+![Version](https://img.shields.io/github/v/tag/RamezHany/merch-designer-components?style=flat-square&label=version&color=2E7CFF)
 ![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=eae2cc)
 
 A reusable React 19 component library extracted from a production merch storefront.
@@ -31,20 +31,22 @@ its own copies of the small shared modules (`assets.js`, `cart.jsx`, `data.js`, 
 
 ## Install
 
-Install from the GitHub Release tarball (recommended) or directly from the Git tag:
-
-```bash
-npm install https://github.com/RamezHany/merch-designer-components/releases/download/v1.0.1/merch-designer-components-1.0.1.tgz
-```
-
-Or via Git:
-
-```bash
-npm install github:RamezHany/merch-designer-components#v1.0.1
-```
-
 Peer dependencies: `react` (`^19.0.0`) and `react-dom` (`^19.0.0`). Runtime dependencies
 (`gsap`, `lenis`, `three`) are installed automatically with the package.
+
+Install directly from the Git repository, pinned to a tag or commit. The package's `prepare`
+script builds `dist/` during install, so no prebuilt artifacts are required:
+
+```bash
+npm install github:RamezHany/merch-designer-components#v<version>
+```
+
+Replace `<version>` with the release you want (the docs site shows the exact current command,
+derived from `package.json`). Any tag or commit works. Alternatively, install a release tarball:
+
+```bash
+npm install https://github.com/RamezHany/merch-designer-components/releases/download/v<version>/merch-designer-components-<version>.tgz
+```
 
 ## Documentation site
 

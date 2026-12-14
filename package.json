@@ -82,6 +82,7 @@
     "./product-360-viewer/styles.css": "./dist/styles.css"
   },
   "scripts": {
+    "prepare": "npm run build",
     "test": "node --test test/*.test.js",
     "build": "vite build",
     "docs:dev": "npm --prefix docs run dev",

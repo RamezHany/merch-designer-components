@@ -8,43 +8,45 @@ Product media with a 360° turn-around video, color crossfade, and an interactiv
 - Color swatches crossfade the still image and update the selection playground colors.
 - `SelectionDemo` is a draggable selection box: four handles resize it, the size label updates, and it springs back on release.
 
-## Files
+## Install and usage
+
+Install the package as described in the [root README](../README.md#install), then import the named
+exports and the bundled stylesheet. `Hoodie` needs a `CartProvider` ancestor:
+
+```jsx
+import { Hoodie, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<CartProvider>
+  <Hoodie />
+</CartProvider>
+```
+
+`react` and `react-dom` are peer dependencies; `gsap`, `lenis` and `three` are installed with the
+package. Product images and the video poster are bundled into `dist`, so no `assets/` folder is
+needed. The root `CartProvider` is shared with `Stickers` and `Mug`; wrap all of them once.
+
+`Hoodie` takes no props.
+
+## Source files
 
 | File | Role |
 |---|---|
 | `components/Hoodie.jsx` | Default `Hoodie` and local `SelectionDemo`. |
 | `components/Buy.jsx` | Add-to-cart block below the media. |
-| `lib/assets.js` | Resolves product images and the turn-around video. |
+| `lib/assets.js` | Thin adapter for the canonical resolver in `shared/assets.js`. |
 | `lib/data.js` | `products.hoodie` colors and price. |
-| `lib/scroll.js` | `gsap` and `reducedMotion`. |
-| `styles.css` | Full design-system CSS. |
+| `styles.css` | Design-system CSS (published as `merch-designer-components/styles.css`). |
 
-## Required npm packages
+## Advanced: source extraction
 
-- `react`, `react-dom`
-- `gsap` (the `SelectionDemo` spring-back tween; `lib/scroll.js` re-exports it)
-- `lenis` (required by `lib/scroll.js`)
-
-## Environment variables
-
-None.
-
-## Entry points / props
-
-- `Hoodie` — no props (reads `products.hoodie`).
-- `SelectionDemo({ color })` — local interactive demo; not exported.
-
-## Wiring
-
-1. Copy this folder into your React + Vite project.
-2. Install `react`, `react-dom`, `gsap`, `lenis`.
-3. Provide a top-level `/assets` folder with `products/hoodie-*.webp` and `video/hoodie-turn.mp4` (or adapt `lib/assets.js`).
-4. Provide `lib/data.js` with a `products.hoodie` entry and a `CartProvider` ancestor.
-5. Import `styles.css`.
-6. Render `<Hoodie />`.
+Copying this folder out of the repository is possible but not the supported path. The cart and asset
+adapters resolve shared modules from `shared/`, and the artwork lives in `docs/assets/` and is
+inlined into `dist` at build time. See the root README "Assets" section for the bundled asset list
+and limits.
 
 ## Notes
 
-- Entangled with `Buy.jsx`, the asset loader, and GSAP.
-- The `SelectionDemo` is a bespoke interactive joke; the reusable core is the media + 360° turn + color crossfade.
+- The `SelectionDemo` is a bespoke interactive joke; the reusable core is the media + 360° turn +
+  color crossfade.
 - UI copy is English demo content; see `Hoodie.jsx`.
