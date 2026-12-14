@@ -6,12 +6,17 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 // The build already ran in CI; suppress lifecycle scripts where possible and
 // tolerate any stray build logs by parsing from the start of the JSON array.
-const output = execFileSync('npm', ['pack', '--dry-run', '--json'], {
+const raw = execFileSync('npm', ['pack', '--dry-run', '--json'], {
   cwd: root,
   encoding: 'utf8',
-  env: { ...process.env, npm_config_ignore_scripts: 'true' },
+  env: { ...process.env, npm_config_ignore_scripts: 'true', FORCE_COLOR: '0', NO_COLOR: '1' },
 })
-const result = JSON.parse(output.slice(output.indexOf('[')))
+// Build logs from `prepare` share stdout with npm's JSON, and CI adds ANSI
+// color codes. Locate the JSON array by its `[\n  {` opening, not any `[`.
+const output = raw.replace(/\x1b\[[0-9;]*m/g, '')
+const start = output.search(/\[\s*\{/)
+if (start === -1) throw new Error('npm pack --dry-run --json produced no JSON manifest')
+const result = JSON.parse(output.slice(start))
 const packed = new Set((result[0]?.files ?? []).map((file) => file.path))
 
 const targets = new Set()
