@@ -126,6 +126,24 @@ export default function Stickers() {
     setTimeout(() => setPressed(null), 120)
   }
 
+  // Arrow keys move the focused sticker; Enter still buys via the global shortcut.
+  const keyMove = (e, id) => {
+    const step = e.shiftKey ? 0.01 : 0.05
+    const moves = {
+      ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step],
+    }
+    const delta = moves[e.key]
+    if (!delta) return
+    e.preventDefault()
+    history.current.push({ id, from: pos[id] })
+    setOrder((o) => [...o.filter((x) => x !== id), id])
+    setPos((cur) => {
+      const [x, y] = cur[id]
+      const clamp = (v) => Math.min(0.97, Math.max(0.03, v))
+      return { ...cur, [id]: [clamp(x + delta[0]), clamp(y + delta[1])] }
+    })
+  }
+
   const onLid = useMemo(
     () => stickers.filter((s) => {
       const [x, y] = pos[s.id]
@@ -166,8 +184,10 @@ export default function Stickers() {
               onPointerMove={move}
               onPointerUp={up}
               onPointerCancel={up}
-              role="img"
-              aria-label={s.label}
+              onKeyDown={(e) => keyMove(e, s.id)}
+              role="button"
+              tabIndex={0}
+              aria-label={`${s.label} sticker. Use arrow keys to move it.`}
               data-cursor="Drag"
             >
               <img src={asset(s.file)} alt={s.label} width={s.w} height={s.h} draggable={false} />

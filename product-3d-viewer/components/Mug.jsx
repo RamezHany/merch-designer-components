@@ -117,6 +117,11 @@ export default function Mug() {
       if (!drag.on) return
       drag.on = false
       c.style.cursor = ''
+      if (reducedMotion()) {
+        scene.current?.setDrag(0)
+        kick()
+        return
+      }
       const o = { v: scene.current.getDrag() }
       drag.tween = gsap.to(o, {
         v: 0,
@@ -128,10 +133,21 @@ export default function Mug() {
         },
       })
     }
+    const keyDown = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home') {
+        e.preventDefault()
+        const next = e.key === 'Home' || !scene.current
+          ? 0
+          : scene.current.getDrag() + (e.key === 'ArrowRight' ? 0.25 : -0.25)
+        scene.current?.setDrag(next)
+        kick()
+      }
+    }
     c.addEventListener('pointerdown', down)
     c.addEventListener('pointermove', move)
     c.addEventListener('pointerup', up)
     c.addEventListener('pointercancel', up)
+    c.addEventListener('keydown', keyDown)
 
     return () => {
       cancelled = true
@@ -144,6 +160,7 @@ export default function Mug() {
       c.removeEventListener('pointermove', move)
       c.removeEventListener('pointerup', up)
       c.removeEventListener('pointercancel', up)
+      c.removeEventListener('keydown', keyDown)
       scene.current?.dispose()
       scene.current = null
       startPromise = null
@@ -159,7 +176,17 @@ export default function Mug() {
     <section className="mug" id="mug" ref={root} data-file={p.file}>
       <div className="mug__pin">
         <div className="mug__stage">
-          <canvas ref={canvas} hidden={fallback} data-cursor="Rotate" aria-label="Interactive 3D mug, drag to rotate" />
+          <canvas
+            ref={canvas}
+            hidden={fallback}
+            data-cursor="Rotate"
+            tabIndex={0}
+            role="slider"
+            aria-label="Rotate the 3D mug"
+            aria-valuemin={-3.14}
+            aria-valuemax={3.14}
+            aria-valuetext="Use left and right arrow keys to rotate, Home to reset"
+          />
           {fallback && <img src={asset(p.image(color))} alt={`Ceramic Mug in ${p.colors.find((c) => c.id === color).name}`} width="800" height="1000" />}
           {!fallback && <span className="mug__drag">DRAG TO TURN · SCROLL TO DRINK</span>}
         </div>

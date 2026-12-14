@@ -98,7 +98,7 @@ function ComponentPage({ doc }) {
       <div className="docs-component-bar">
         <div>
           <span className="docs-kicker">{doc.folder}</span>
-          <h1 className="docs-title">{doc.name}</h1>
+          <h1 className="docs-title" tabIndex={-1}>{doc.name}</h1>
           <p className="docs-subtitle">{doc.summary}</p>
         </div>
         <div className="docs-badges">
@@ -168,7 +168,7 @@ function OverviewPage({ onSelect }) {
       <div className="docs-container">
         <header className="docs-hero-header">
           <span className="docs-kicker">RH · React 19 Component Library</span>
-          <h1 className="docs-title">merch-designer-components</h1>
+          <h1 className="docs-title" tabIndex={-1}>merch-designer-components</h1>
           <p className="docs-subtitle">
             merch-designer-components is a reusable React 19 component library with four interactive
             merch designer components — Hero, Stickers, Mug, and Hoodie — for React 19 developers
@@ -258,7 +258,10 @@ export default function App() {
   useEffect(() => {
     document.title = route === 'overview' ? SITE_TITLE : `${COMPONENTS[route].name} — merch-designer-components`
     window.scrollTo(0, 0)
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh())
+    const id = requestAnimationFrame(() => {
+      document.querySelector('.docs-main h1')?.focus({ preventScroll: true })
+      ScrollTrigger.refresh()
+    })
     return () => cancelAnimationFrame(id)
   }, [route])
 
@@ -269,6 +272,9 @@ export default function App() {
 
   return (
     <div className="docs-shell">
+      <div className="docs-sr-only" aria-live="polite">
+        {route === 'overview' ? 'Overview' : COMPONENTS[route].name} page loaded
+      </div>
       <nav className="docs-nav" aria-label="Component documentation">
         <div className="docs-nav__inner">
           <button
@@ -285,6 +291,7 @@ export default function App() {
             <button
               type="button"
               className={`docs-link${route === 'overview' ? ' is-active' : ''}`}
+              aria-current={route === 'overview' ? 'page' : undefined}
               onClick={() => navigate('overview')}
             >
               Overview
@@ -294,6 +301,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 className={`docs-link${route === item.id ? ' is-active' : ''}`}
+                aria-current={route === item.id ? 'page' : undefined}
                 onClick={() => navigate(item.id)}
               >
                 {item.name}
