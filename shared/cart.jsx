@@ -23,6 +23,8 @@ export function CartProvider({ children }) {
     }
   }, [items])
 
+  useEffect(() => () => clearTimeout(timer.current), [])
+
   const value = useMemo(() => {
     const { count, total } = store.totals(items)
     return {

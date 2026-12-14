@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Hero, Stickers, Hoodie, CartProvider } from './components.js'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -26,12 +26,16 @@ function readRoute() {
 
 function CopyBlock({ label, code }) {
   const [copied, setCopied] = useState(false)
+  const timer = useRef()
+
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(code)
+      clearTimeout(timer.current)
       setCopied(true)
-      setTimeout(() => setCopied(false), 1600)
+      timer.current = setTimeout(() => setCopied(false), 1600)
     } catch {
       setCopied(false)
     }

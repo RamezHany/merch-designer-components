@@ -40,6 +40,8 @@ export default function Stickers() {
   const root = useRef(null)
   const drag = useRef(null)
   const inView = useRef(false)
+  const flashTimer = useRef()
+  const pressTimer = useRef()
   const cartOpen = useRef(open)
   cartOpen.current = open
 
@@ -55,9 +57,15 @@ export default function Stickers() {
     return () => mq.removeEventListener('change', change)
   }, [])
 
+  useEffect(() => () => {
+    clearTimeout(flashTimer.current)
+    clearTimeout(pressTimer.current)
+  }, [])
+
   const flash = (key) => {
+    clearTimeout(flashTimer.current)
     setDownKey(key)
-    setTimeout(() => setDownKey(null), 160)
+    flashTimer.current = setTimeout(() => setDownKey(null), 160)
   }
   const undo = useCallback(() => {
     flash('undo')
@@ -123,7 +131,8 @@ export default function Stickers() {
     drag.current = null
     if (d.moved) history.current.push({ id: d.id, from: d.from })
     setDragId(null)
-    setTimeout(() => setPressed(null), 120)
+    clearTimeout(pressTimer.current)
+    pressTimer.current = setTimeout(() => setPressed(null), 120)
   }
 
   // Arrow keys move the focused sticker; Enter still buys via the global shortcut.
