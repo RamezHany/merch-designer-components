@@ -35,7 +35,7 @@ its own copies of the small shared modules (`assets.js`, `cart.jsx`, `data.js`, 
 ## Install
 
 Peer dependencies: `react` (`^19.0.0`) and `react-dom` (`^19.0.0`). Runtime dependencies
-(`gsap`, `lenis`, `three`) are installed automatically with the package.
+(`gsap`, `three`) are installed automatically with the package.
 
 Install directly from the Git repository, pinned to a tag or commit. The package's `prepare`
 script builds `dist/` during install, so no prebuilt artifacts are required:
@@ -203,7 +203,7 @@ npm run build
 
 The build emits ESM (`dist/index.js`), CJS (`dist/index.cjs`), CSS (`dist/styles.css`),
 TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `react`,
-`react-dom`, `three`, `gsap`, and `lenis` are kept external and not bundled.
+`react-dom`, `three` and `gsap` are kept external and not bundled.
 
 ## Notes and limitations
 
@@ -240,7 +240,7 @@ the page stays usable without WebGL.
 
 ### Which React version is required?
 
-React 19 and react-dom 19 are peer dependencies. `gsap`, `lenis` and `three` are installed
+React 19 and react-dom 19 are peer dependencies. `gsap` and `three` are installed
 automatically with the package.
 
 ## Why choose this over alternatives?

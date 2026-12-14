@@ -8,12 +8,16 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
   plugins: [react(), prerenderRoutes()],
+  build: {
+    // Three.js is intentionally lazy (Mug view only); its chunk is ~540 kB.
+    chunkSizeWarningLimit: 600,
+  },
   resolve: {
     alias: {
       'merch-designer-components/styles.css': resolve(__dirname, '../hero-design-canvas/styles.css'),
       'merch-designer-components': resolve(__dirname, '../index.js'),
     },
-    dedupe: ['react', 'react-dom', 'gsap', 'lenis', 'three'],
+    dedupe: ['react', 'react-dom', 'gsap', 'three'],
   },
   server: {
     fs: {

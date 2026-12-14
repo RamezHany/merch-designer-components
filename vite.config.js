@@ -56,7 +56,6 @@ export default defineConfig({
         /^react-dom(\/.*)?$/,
         /^three(\/.*)?$/,
         /^gsap(\/.*)?$/,
-        'lenis',
       ],
     },
   },

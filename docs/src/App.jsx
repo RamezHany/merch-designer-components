@@ -1,11 +1,5 @@
-import { useEffect, useState } from 'react'
-import {
-  Hero,
-  Stickers,
-  Mug,
-  Hoodie,
-  CartProvider,
-} from 'merch-designer-components'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Hero, Stickers, Hoodie, CartProvider } from './components.js'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   COMPONENTS,
@@ -21,6 +15,9 @@ import { COMPARISON, FAQ } from './content.js'
 
 const ROUTES = ['overview', 'hero', 'stickers', 'mug', 'hoodie']
 const SITE_TITLE = 'merch-designer-components — React 19 merch designer components'
+
+// The Mug pulls in Three.js; keep it out of the initial docs bundle.
+const Mug = lazy(() => import('./lazy/LazyMug.jsx'))
 
 function readRoute() {
   const hash = window.location.hash.replace(/^#/, '').toLowerCase()
@@ -80,7 +77,9 @@ function LiveShowcase({ doc }) {
         )}
         {doc.id === 'mug' && (
           <CartProvider>
-            <Mug />
+            <Suspense fallback={<div className="docs-loading">Loading the 3D Mug demo…</div>}>
+              <Mug />
+            </Suspense>
           </CartProvider>
         )}
         {doc.id === 'hoodie' && (

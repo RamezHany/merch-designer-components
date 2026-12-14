@@ -20,7 +20,7 @@ export const FAQ = [
   },
   {
     q: 'Which React version is required?',
-    a: 'React 19 and react-dom 19 are peer dependencies. gsap, lenis and three are installed automatically with the package.',
+    a: 'React 19 and react-dom 19 are peer dependencies. gsap and three are installed automatically with the package.',
   },
 ]
 
