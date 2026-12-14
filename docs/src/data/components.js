@@ -57,7 +57,7 @@ export default function HeroSection() {
   return <Hero ready={true} />
 }`,
     requirements: [
-      'Peer dependencies: react@^19, react-dom@^19. Runtime dependencies: gsap, lenis.',
+      'Peer dependencies: react@^19, react-dom@^19. Runtime dependencies: gsap.',
       'Does not require CartProvider.',
       'Pass ready={true} once your preloader has finished to trigger the GSAP entrance stagger.',
       'Required /assets files: cutouts/{tee,hoodie,mug}.webp and print/sticker-{aaa,key-enter,key-cmdz,typing}.svg.',

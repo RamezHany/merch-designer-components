@@ -538,6 +538,15 @@ body {
   color: #ffd0ea;
 }
 
+.docs-loading {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  color: var(--rh-text-muted);
+  font-family: var(--rh-font-mono);
+  font-size: 14px;
+}
+
 .docs-faq {
   padding: 14px 0;
   border-bottom: 1px solid var(--rh-border);

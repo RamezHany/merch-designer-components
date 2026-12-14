@@ -23,7 +23,7 @@ import 'merch-designer-components/styles.css'
 </CartProvider>
 ```
 
-`react` and `react-dom` are peer dependencies; `gsap`, `lenis` and `three` are installed with the
+`react` and `react-dom` are peer dependencies; `gsap` and `three` are installed with the
 package. All sticker SVGs are bundled into `dist`, so no `assets/` folder is needed. The root
 `CartProvider` is shared with `Mug` and `Hoodie`; wrap all of them once.
 

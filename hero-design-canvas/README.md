@@ -23,7 +23,7 @@ import 'merch-designer-components/styles.css'
 <Hero ready={true} />
 ```
 
-`react` and `react-dom` are peer dependencies; `gsap` and `lenis` are installed with the package.
+`react` and `react-dom` are peer dependencies; `gsap` are installed with the package.
 All layer artwork is bundled into `dist`, so you do not need to supply an `assets/` folder. `Hero`
 has no cart dependency.
 
