@@ -28,9 +28,9 @@ viewing products:
 | `CartProvider` | Root context wrapper | Single shared cart provider for `Stickers`, `Mug`, and `Hoodie`. |
 
 The components are written in plain JSX (JavaScript), like the source project, and are built
-with Vite into ESM, CJS, CSS, and TypeScript declarations (`dist/`). Each feature folder keeps
-its own copies of the small shared modules (`assets.js`, `cart.jsx`, `data.js`, `scroll.js`,
-`Buy.jsx`) so the folders stay self-contained.
+with Vite into ESM, CJS, CSS, and TypeScript declarations (`dist/`). Shared modules have one
+canonical implementation in `shared/` (assets, cart, data, scroll, styles and `Buy.jsx`); the
+feature folders keep thin re-export adapters so every existing subpath import continues to resolve.
 
 ## Install
 

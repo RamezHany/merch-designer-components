@@ -14,7 +14,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      'merch-designer-components/styles.css': resolve(__dirname, '../hero-design-canvas/styles.css'),
+      'merch-designer-components/styles.css': resolve(__dirname, '../shared/styles.css'),
       'merch-designer-components': resolve(__dirname, '../index.js'),
     },
     dedupe: ['react', 'react-dom', 'gsap', 'three'],

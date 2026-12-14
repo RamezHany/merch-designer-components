@@ -1,4 +1,4 @@
-import './hero-design-canvas/styles.css'
+import './shared/styles.css'
 
 export { default as Hero } from './hero-design-canvas/components/Hero.jsx'
 export { default as Stickers } from './drag-drop-configurator/components/Stickers.jsx'
