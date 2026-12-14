@@ -404,3 +404,7 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.sticker:focus-visible, .seldemo__box i:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.swatch:focus-visible, .size:focus-visible, .media__btn:focus-visible, .btn:focus-visible, .key:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

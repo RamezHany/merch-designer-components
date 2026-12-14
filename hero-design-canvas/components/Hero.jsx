@@ -92,6 +92,8 @@ export default function Hero({ ready }) {
       pointer.sx += (pointer.x - pointer.sx) * 0.08
       pointer.sy += (pointer.y - pointer.sy) * 0.08
       const time = t / 1000
+      const px = still ? 0.5 : pointer.sx
+      const py = still ? 0.5 : pointer.sy
       for (const l of layers) {
         const { depth, rot } = l.cfg
         if (l.drag) {
@@ -105,8 +107,8 @@ export default function Hero({ ready }) {
           l.vr = 0
           guides(l)
         } else {
-          const restX = (pointer.sx - 0.5) * -depth * 38 + (still ? 0 : Math.sin(time * 0.6 + l.phase) * depth * 5)
-          const restY = (pointer.sy - 0.5) * -depth * 26 + (still ? 0 : Math.cos(time * 0.5 + l.phase) * depth * 7) - scrollP * depth * 150
+          const restX = (px - 0.5) * -depth * 38 + (still ? 0 : Math.sin(time * 0.6 + l.phase) * depth * 5)
+          const restY = (py - 0.5) * -depth * 26 + (still ? 0 : Math.cos(time * 0.5 + l.phase) * depth * 7) - (still ? 0 : scrollP * depth * 150)
           l.vx += (-K * (l.x - restX) - C * l.vx) * dt
           l.vy += (-K * (l.y - restY) - C * l.vy) * dt
           l.x += l.vx * dt
@@ -117,7 +119,12 @@ export default function Hero({ ready }) {
         l.el.style.transform = `translate(-50%, -50%) translate3d(${l.x.toFixed(2)}px, ${l.y.toFixed(2)}px, 0) rotate(${(rot + l.r).toFixed(2)}deg)`
       }
       inspect()
-      if (visible) raf = requestAnimationFrame(frame)
+      // With reduced motion the loop stops once everything has settled; it is
+      // restarted on demand by pointer, scroll or keyboard input.
+      const settling = layers.some(
+        (l) => l.drag || Math.abs(l.vx) > 0.02 || Math.abs(l.vy) > 0.02 || Math.abs(l.vr) > 0.02,
+      )
+      if (visible && (!still || settling)) raf = requestAnimationFrame(frame)
     }
     const kick = () => {
       if (!raf && visible) raf = requestAnimationFrame(frame)
@@ -131,6 +138,7 @@ export default function Hero({ ready }) {
       pointer.y = gsap.utils.clamp(0, 1, (e.clientY - s.top) / s.height)
       if (rx) rx.style.transform = `translateX(${e.clientX}px)`
       if (ry) ry.style.transform = `translateY(${e.clientY - s.top}px)`
+      if (still) kick()
     }
     window.addEventListener('pointermove', onMove, { passive: true })
 
@@ -165,7 +173,21 @@ export default function Hero({ ready }) {
       }
       const enter = () => !layers.some((o) => o.drag) && select(l)
       const leave = () => !l.drag && selected === l && select(null)
-      const key = (e) => e.key === 'Enter' && scrollToId(l.cfg.to)
+      const key = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          scrollToId(l.cfg.to)
+        } else if (e.key.startsWith('Arrow')) {
+          e.preventDefault()
+          const d = still ? 0 : 260
+          if (e.key === 'ArrowLeft') l.vx -= d
+          if (e.key === 'ArrowRight') l.vx += d
+          if (e.key === 'ArrowUp') l.vy -= d
+          if (e.key === 'ArrowDown') l.vy += d
+          select(l)
+          kick()
+        }
+      }
       l.el.addEventListener('pointerdown', down)
       l.el.addEventListener('pointermove', move)
       l.el.addEventListener('pointerup', up)

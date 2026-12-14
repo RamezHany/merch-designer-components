@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset, svgMarkup } from '../lib/assets.js'
 import { products } from '../lib/data.js'
-import { gsap } from '../lib/scroll.js'
+import { gsap, reducedMotion } from '../lib/scroll.js'
 import Buy from './Buy.jsx'
 
 const p = products.hoodie
@@ -29,9 +29,30 @@ function SelectionDemo({ color }) {
   }
   const up = () => {
     if (!drag.current) return
-    const from = { v: scale }
     drag.current = null
+    if (reducedMotion()) {
+      setScale(1)
+      return
+    }
+    const from = { v: scale }
     tween.current = gsap.to(from, { v: 1, duration: 1, ease: 'elastic.out(1, 0.45)', onUpdate: () => setScale(from.v) })
+  }
+  const keyResize = (e) => {
+    const step = e.shiftKey ? 0.02 : 0.1
+    const clamp = (v) => gsap.utils.clamp(0.55, 1.75, v)
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      tween.current?.kill()
+      setScale((s) => clamp(s + step))
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      tween.current?.kill()
+      setScale((s) => clamp(s - step))
+    } else if (e.key === 'Home' || e.key === 'Enter') {
+      e.preventDefault()
+      tween.current?.kill()
+      setScale(1)
+    }
   }
   useEffect(() => () => tween.current?.kill(), [])
 
@@ -42,7 +63,21 @@ function SelectionDemo({ color }) {
         <div className="seldemo__box" style={{ width: `${52 * scale}%`, '--blue': color.id === 'navy' ? '#4DB5FF' : undefined }}>
           <div dangerouslySetInnerHTML={{ __html: svgMarkup('brand/logo-mark.svg') }} style={{ display: 'contents' }} />
           {[0, 1, 2, 3].map((i) => (
-            <i key={i} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-cursor="Drag" />
+            <i
+              key={i}
+              onPointerDown={down}
+              onPointerMove={move}
+              onPointerUp={up}
+              onPointerCancel={up}
+              onKeyDown={keyResize}
+              role="slider"
+              tabIndex={0}
+              aria-label="Resize selection"
+              aria-valuemin={55}
+              aria-valuemax={175}
+              aria-valuenow={Math.round(scale * 100)}
+              data-cursor="Drag"
+            />
           ))}
           <span className="mono">NW · {n} × {n}</span>
         </div>
