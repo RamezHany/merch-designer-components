@@ -66,8 +66,21 @@ function LiveShowcase({ doc }) {
         {doc.id === 'hero' && (
           <>
             <Hero ready={true} />
-            <div id="drop" />
-            <div id="about" />
+            <section id="drop" className="docs-cta-target">
+              <h2>Explore the collection</h2>
+              <p>
+                Hero, Stickers, Mug and Hoodie each have their own live stage. Use the tabs above
+                to try the sticker board, the 3D mug and the 360° viewer.
+              </p>
+            </section>
+            <section id="about" className="docs-cta-target">
+              <h2>About this demo store</h2>
+              <p>
+                This is a MIT-licensed React 19 component library extracted from a production
+                merch storefront. All artwork is bundled, and one shared cart serves the
+                cart-enabled components.
+              </p>
+            </section>
           </>
         )}
         {doc.id === 'stickers' && (
