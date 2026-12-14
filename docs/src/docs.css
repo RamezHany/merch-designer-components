@@ -624,3 +624,27 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.docs-cta-target {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 64px 24px;
+  text-align: center;
+  scroll-margin-top: 72px;
+  border-top: 1px solid var(--rh-border-strong);
+}
+
+.docs-cta-target h2 {
+  margin: 0;
+  font-family: var(--rh-font-heading);
+  font-size: clamp(28px, 5vw, 44px);
+  color: var(--rh-text);
+}
+
+.docs-cta-target p {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--rh-text-muted);
+}
