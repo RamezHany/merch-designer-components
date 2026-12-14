@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { asset, svgMarkup } from '../lib/assets.js'
+import { asset, hasAsset } from '../lib/assets.js'
 import { products } from '../lib/data.js'
 import { gsap, reducedMotion } from '../lib/scroll.js'
+import BrandMark from './BrandMark.jsx'
 import Buy from './Buy.jsx'
 
 const p = products.hoodie
 const INK = { accent: '#2E7CFF', black: '#111111' }
+const HAS_TURN_VIDEO = hasAsset('video/hoodie-turn.mp4')
 
 // The joke, made touchable: drag a handle and the size label updates, then it springs back.
 function SelectionDemo({ color }) {
@@ -21,7 +23,8 @@ function SelectionDemo({ color }) {
   const down = (e) => {
     tween.current?.kill()
     e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { start: dist(e), scale }
+    // Avoid a divide-by-zero when the pointer starts at the board centre.
+    drag.current = { start: Math.max(1, dist(e)), scale }
   }
   const move = (e) => {
     if (!drag.current) return
@@ -61,7 +64,7 @@ function SelectionDemo({ color }) {
     <div className="seldemo" data-reveal>
       <div className="seldemo__board" ref={board} style={{ background: color.hex, color: INK[color.ink] }}>
         <div className="seldemo__box" style={{ width: `${52 * scale}%`, '--blue': color.id === 'navy' ? '#4DB5FF' : undefined }}>
-          <div dangerouslySetInnerHTML={{ __html: svgMarkup('brand/logo-mark.svg') }} style={{ display: 'contents' }} />
+          <BrandMark />
           {[0, 1, 2, 3].map((i) => (
             <i
               key={i}
@@ -97,9 +100,11 @@ export default function Hoodie() {
   const video = useRef(null)
   const picked = p.colors.find((c) => c.id === color)
 
+  // The selected color is never overridden by the 360 preview (or its fallback),
+  // so the cart always receives the color the user chose.
   const turn = () => {
-    setColor('black')
     setTurning(true)
+    if (!HAS_TURN_VIDEO) return
     const v = video.current
     v.currentTime = 0
     v.play().catch(() => setTurning(false))
@@ -123,21 +128,33 @@ export default function Hoodie() {
                 alt={`Everyday Hoodie in ${c.name}`}
                 width="800"
                 height="1000"
-                className={c.id === color && !turning ? 'is-on' : ''}
+                className={c.id === color && (!turning || !HAS_TURN_VIDEO) ? 'is-on' : ''}
                 loading="lazy"
               />
             ))}
-            <video
-              ref={video}
-              src={asset('video/hoodie-turn.mp4')}
-              poster={asset('video/hoodie-turn-poster.webp')}
-              muted
-              playsInline
-              preload="none"
-              className={turning ? 'is-on' : ''}
-              onEnded={() => setTurning(false)}
-            />
-            <button className="media__btn" onClick={turn} data-cursor="Spin">
+            {HAS_TURN_VIDEO && (
+              <video
+                ref={video}
+                src={asset('video/hoodie-turn.mp4')}
+                poster={asset('video/hoodie-turn-poster.webp')}
+                muted
+                playsInline
+                preload="none"
+                className={turning ? 'is-on' : ''}
+                onEnded={() => setTurning(false)}
+              />
+            )}
+            {turning && !HAS_TURN_VIDEO && (
+              <p className="media__unavailable" role="status">
+                360° video unavailable — showing the selected color.
+              </p>
+            )}
+            <button
+              className="media__btn"
+              onClick={turn}
+              aria-label={HAS_TURN_VIDEO ? 'Play the 360 degree full turn' : '360 degree video unavailable'}
+              data-cursor="Spin"
+            >
               <span className="mono">360°</span> Full turn
             </button>
           </div>
