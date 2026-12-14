@@ -23,6 +23,7 @@ export default function Mug() {
     let st = null
     let cancelled = false
     let ro = null
+    let startPromise = null
     const drag = { on: false, x: 0, start: 0, tween: null }
 
     const loop = () => {
@@ -46,20 +47,31 @@ export default function Mug() {
         pct >= 100 ? 'Context window full. Brew a fresh cup.' : pct > 0 ? 'Keep scrolling to fill the context window.' : 'Scroll down to fill the mug bar.'
     }
 
-    const start = async () => {
-      try {
-        const { createMugScene } = await import('../lib/mugScene.js')
-        if (cancelled) return
-        scene.current = createMugScene(canvas.current, p.colors.find((c) => c.id === 'matte-black'))
-      } catch (err) {
-        console.warn('3D mug unavailable, showing the photo instead.', err)
-        setFallback(true)
-        return
-      }
-      ro = new ResizeObserver(() => scene.current?.resize())
-      ro.observe(canvas.current.parentElement)
-      if (st) scene.current.setProgress(reducedMotion() ? 0.75 : st.progress)
-      kick()
+    // Keep the in-flight import in one promise so overlapping observer callbacks
+    // cannot create two renderers on the same canvas.
+    const start = () => {
+      if (startPromise) return startPromise
+      startPromise = (async () => {
+        try {
+          const { createMugScene } = await import('../lib/mugScene.js')
+          if (cancelled) return
+          const created = createMugScene(canvas.current, p.colors.find((c) => c.id === 'matte-black'))
+          if (cancelled) {
+            created.dispose()
+            return
+          }
+          scene.current = created
+        } catch (err) {
+          console.warn('3D mug unavailable, showing the photo instead.', err)
+          setFallback(true)
+          return
+        }
+        ro = new ResizeObserver(() => scene.current?.resize())
+        ro.observe(canvas.current.parentElement)
+        if (st) scene.current.setProgress(reducedMotion() ? 0.75 : st.progress)
+        kick()
+      })()
+      return startPromise
     }
 
     st = ScrollTrigger.create({
@@ -134,6 +146,7 @@ export default function Mug() {
       c.removeEventListener('pointercancel', up)
       scene.current?.dispose()
       scene.current = null
+      startPromise = null
     }
   }, [])
 

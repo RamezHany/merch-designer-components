@@ -56,3 +56,7 @@ and limits.
 - `lib/mugScene.js` draws the "context window" label in Cascadia Code with a system monospace
   fallback.
 - UI copy is English demo content; see `Mug.jsx` strings.
+- Lifecycle/disposal check: mount and unmount `Mug` 20 or more times (including React StrictMode
+  remounts) and watch the console. `dispose()` releases the WebGL context with
+  `renderer.forceContextLoss()`, guards double disposal, and scene initialization is deduplicated
+  so no "Too many active WebGL contexts" warning or duplicate RAF loop should appear.
