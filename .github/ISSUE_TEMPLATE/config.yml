@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/RamezHany/merch-designer-components/security/advisories/new
+    about: Report security issues privately, not in a public issue.
+  - name: Documentation and questions
+    url: https://ramezhany.github.io/merch-designer-components/
+    about: Read the component docs and FAQ first.

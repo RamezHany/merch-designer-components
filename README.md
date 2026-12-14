@@ -256,6 +256,12 @@ automatically with the package.
 Ramez Hany — [GitHub](https://github.com/RamezHany), [LinkedIn](https://www.linkedin.com/in/rramez-hany),
 [ramez-hany.com](https://ramez-hany.com).
 
+## Contributing and security
+
+- [Contributing guide](CONTRIBUTING.md) — local setup, the CI checks, and the PR workflow.
+- [Code of conduct](CODE_OF_CONDUCT.md) — expected behaviour and enforcement.
+- [Security policy](SECURITY.md) — report vulnerabilities privately via GitHub Security Advisories.
+
 ## License
 
 [MIT](LICENSE)
