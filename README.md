@@ -22,7 +22,7 @@ viewing products:
 | `Stickers` | `drag-drop-configurator` | Drag stickers onto a laptop lid with undo/reset, keyboard shortcuts, and an on-lid counter. |
 | `Mug` | `product-3d-viewer` | Scroll-driven, draggable 3D product (Three.js) with a color-configurable wrap texture and photo fallback. |
 | `Hoodie` | `product-360-viewer` | 360 degree turn-around video, color crossfade, and a draggable "selection" playground. |
-| `CartProvider` | Root context wrapper | Composed cart provider for `Stickers`, `Mug`, and `Hoodie`. |
+| `CartProvider` | Root context wrapper | Single shared cart provider for `Stickers`, `Mug`, and `Hoodie`. |
 
 The components are written in plain JSX (JavaScript), like the source project, and are built
 with Vite into ESM, CJS, CSS, and TypeScript declarations (`dist/`). Each feature folder keeps
@@ -202,10 +202,11 @@ TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `re
 
 ## Notes and limitations
 
-- Each feature folder keeps its own copy of the cart context (`lib/cart.jsx`), composed together
-  by the root `CartProvider`. The copies are identical in logic and share the same `localStorage`
-  key, so they stay consistent across page reloads, though they do not live-sync across separate
-  feature contexts within a single session.
+- All cart-enabled components share one canonical cart context (`shared/cart.jsx`). The root
+  `CartProvider` and each feature's `lib/cart.jsx` subpath are thin adapters of it, so adds from
+  `Stickers`, `Mug`, and `Hoodie` land in a single cart with one correct count and total.
+  Persisted items are validated on load and stored under the versioned `demo-store-cart:v2` key,
+  so malformed or older payloads cannot break the cart.
 - All artwork is bundled into `dist` (see "Assets" above); `docs/assets/` holds the source artwork
   used by the documentation showcase and the library build.
 - UI copy in the components uses neutral English demo content (Demo Store).
