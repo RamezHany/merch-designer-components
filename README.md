@@ -177,9 +177,12 @@ also resolve to the bundled stylesheet. The stylesheet expects font files at `..
 
 ## Assets
 
-The components load artwork, video, and SVGs from a top-level `/assets` folder through Vite's
-`import.meta.glob` (see each folder's `lib/assets.js`). Assets are not bundled in this package;
-provide them in your project or adapt `assets.js` to your own paths. Required assets:
+No asset setup is required. All artwork, video posters, and SVGs are bundled into the published
+package by the build: each asset is inlined as a data URL, and raw SVGs are inlined as strings, so
+`asset()` and `rawSvg()` resolve out of the box in any consumer app (ESM or CJS). The documented
+imports above are all you need — do not copy an `assets/` folder into your project.
+
+Bundled assets by component:
 
 - `Hero`: `cutouts/{tee,hoodie,mug}.webp` and `print/sticker-{aaa,key-enter,key-cmdz,typing}.svg`.
 - `Stickers`: `print/sticker-{key-cmdz,key-esc,key-enter,typing,skeleton,aaa}.svg`.
@@ -203,8 +206,8 @@ TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `re
   by the root `CartProvider`. The copies are identical in logic and share the same `localStorage`
   key, so they stay consistent across page reloads, though they do not live-sync across separate
   feature contexts within a single session.
-- Assets are not included in the published package (see "Assets" above); sample placeholder assets
-  are provided in `docs/assets/` for the documentation showcase.
+- All artwork is bundled into `dist` (see "Assets" above); `docs/assets/` holds the source artwork
+  used by the documentation showcase and the library build.
 - UI copy in the components uses neutral English demo content (Demo Store).
 
 ## License
