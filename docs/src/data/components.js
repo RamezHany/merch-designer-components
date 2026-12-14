@@ -137,7 +137,7 @@ export default function HoodieSection() {
       'Must be wrapped in CartProvider.',
       'Color swatches crossfade between still garment images and update the SelectionDemo board ink contrast.',
       'Drag any of the four blue selection handles on the preview square to resize the logo and watch it spring back on release.',
-      'Required /assets files: brand/logo-mark.svg, products/hoodie-{black,white,heather-grey,burgundy,navy}.webp, and video/hoodie-turn.mp4 (poster: video/hoodie-turn-poster.webp) for the 360° button.',
+      'Bundled assets include brand/logo-mark.svg, products/hoodie-{black,white,heather-grey,burgundy,navy}.webp and the video poster. The 360° MP4 is optional; without it the button shows an explicit unavailable state and keeps the selected color.',
     ],
   },
 }

@@ -31,7 +31,7 @@ export function rawSvg(path) {
   return raws['/assets/' + path] || raws['/docs/assets/' + path] || ''
 }
 
-// Inline SVG markup with the root <svg> given a class, so CSS can size and colour it.
-export function svgMarkup(path, className = '') {
-  return rawSvg(path).replace('<svg ', `<svg class="${className}" `)
+// Silent existence check for optional assets (no "Missing asset" warning).
+export function hasAsset(path) {
+  return Boolean(urls['/assets/' + path] || urls['/docs/assets/' + path])
 }

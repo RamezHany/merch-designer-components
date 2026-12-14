@@ -192,7 +192,7 @@ Bundled assets by component:
 - `Hero`: `cutouts/{tee,hoodie,mug}.webp` and `print/sticker-{aaa,key-enter,key-cmdz,typing}.svg`.
 - `Stickers`: `print/sticker-{key-cmdz,key-esc,key-enter,typing,skeleton,aaa}.svg`.
 - `Mug`: `brand/logo-mark.svg` and `products/mug-{matte-black,white,accent-blue}.webp`.
-- `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp`, and `video/hoodie-turn.mp4` (poster is `video/hoodie-turn-poster.webp`).
+- `Hoodie`: `brand/logo-mark.svg`, `products/hoodie-{black,white,heather-grey,burgundy,navy}.webp` and `video/hoodie-turn-poster.webp`. `video/hoodie-turn.mp4` is optional: without it the 360° button shows an explicit "video unavailable" state while keeping the selected color's photo.
 
 ## Build
 
