@@ -1,8 +1,5 @@
 export const CURRENCY = 'USD'
 
-// Brand link shown in the About section and footer.
-export const YOUTUBE_URL = 'https://example.com/demo-store'
-
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL']
 
 // ink: colour of the logo and text on that garment colour.
