@@ -6,7 +6,7 @@ All notable changes to `merch-designer-components` are documented in this file.
 
 ### Changed
 - **Neutral English demo content**: Replaced storefront-specific branding and non-English UI copy across all components, demo data, cart storage keys, stylesheets, READMEs, and showcase assets with generic English demo content (`Demo Store`, Classic Tee, Ceramic Mug, Everyday Hoodie).
-- **Documentation showcase restyle (`docs/`)**: Restyled the documentation chrome to the `RH` dark navy brand identity (`#02122E` base, `#03245C` panels, `#0B3370` raised, `#060607` nav/code blocks, `#0049FF` accent, Raleway/Inter/JetBrains Mono) with neutral light stages for live component demos.
+- **Documentation showcase restyle (`docs/`)**: Restyled the documentation chrome to the `RH` dark navy brand identity (`#02122E` base, `#03245C` panels, `#0B3370` raised, `#060607` nav/code blocks, `#2E7CFF` accent, Raleway/Inter/JetBrains Mono) with neutral light stages for live component demos.
 - **Docs Pages workflow**: Restored `.github/workflows/pages.yml` so the showcase deploys to GitHub Pages from `main`.
 - **Verification**: Verified the built `docs/` showcase interactively in a headless browser across all views and verified `dist/index.d.ts` in an external TypeScript consumer app with `tsc --noEmit`.
 
