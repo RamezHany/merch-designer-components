@@ -32,7 +32,7 @@ async function drawWrap(canvas, color) {
 
   // "context window" label and the empty track; the fill is a separate mesh so it can animate.
   try {
-    await document.fonts.load('500 84px "Cascadia Code"')
+    await document.fonts.load('500 84px ui-monospace')
   } catch {
     /* falls back to the system monospace */
   }
@@ -41,7 +41,7 @@ async function drawWrap(canvas, color) {
   const y = BAR.y * TEX_H
   const h = BAR.h * TEX_H
   ctx.fillStyle = ink
-  ctx.font = '500 84px "Cascadia Code", ui-monospace, Menlo, monospace'
+  ctx.font = '500 84px ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace'
   ctx.textBaseline = 'alphabetic'
   ctx.direction = 'ltr'
   ctx.textAlign = 'left'

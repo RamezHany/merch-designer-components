@@ -3,6 +3,32 @@
   "version": "1.0.1",
   "type": "module",
   "description": "Reusable React designer components extracted from a production merch storefront.",
+  "keywords": [
+    "react",
+    "react19",
+    "component-library",
+    "design-system",
+    "threejs",
+    "gsap",
+    "merch",
+    "storefront",
+    "vite"
+  ],
+  "homepage": "https://ramezhany.github.io/merch-designer-components/",
+  "bugs": {
+    "url": "https://github.com/RamezHany/merch-designer-components/issues"
+  },
+  "author": {
+    "name": "Ramez Hany",
+    "url": "https://ramez-hany.com"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "packageManager": "npm@10.9.9",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,6 +47,7 @@
       "require": "./dist/index.cjs"
     },
     "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json",
     "./hero-design-canvas": {
       "types": "./dist/hero-design-canvas/index.d.ts",
       "import": "./dist/hero-design-canvas/index.js",

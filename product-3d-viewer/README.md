@@ -53,8 +53,7 @@ and limits.
 ## Notes
 
 - The scene is entangled with `ScrollTrigger` and the shared cart; `Swatches` comes from `Buy.jsx`.
-- `lib/mugScene.js` draws the "context window" label in Cascadia Code with a system monospace
-  fallback.
+- `lib/mugScene.js` draws the "context window" label with a system monospace stack; no font file is shipped.
 - UI copy is English demo content; see `Mug.jsx` strings.
 - Lifecycle/disposal check: mount and unmount `Mug` 20 or more times (including React StrictMode
   remounts) and watch the console. `dispose()` releases the WebGL context with
