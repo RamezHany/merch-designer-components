@@ -3,7 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RH · merch-designer-components — Documentation &amp; Showcase</title>
+    <title>merch-designer-components — React 19 merch designer components</title>
+    <meta name="description" content="Four interactive React 19 merch designer components — Hero, Stickers, Mug and Hoodie — with a shared cart, bundled artwork and a MIT license. Documentation and live demos." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#2E7CFF" />
+    <link rel="canonical" href="https://ramezhany.github.io/merch-designer-components/" />
+    <link rel="icon" href="/merch-designer-components/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/merch-designer-components/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="merch-designer-components" />
+    <meta property="og:title" content="merch-designer-components — React 19 merch designer components" />
+    <meta property="og:description" content="Four interactive React 19 merch designer components — Hero, Stickers, Mug and Hoodie — with a shared cart, bundled artwork and a MIT license." />
+    <meta property="og:url" content="https://ramezhany.github.io/merch-designer-components/" />
+    <meta property="og:image" content="https://ramezhany.github.io/merch-designer-components/og-image.png" />
+    <meta property="og:image:secure_url" content="https://ramezhany.github.io/merch-designer-components/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="merch-designer-components — React 19 merch designer components" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="merch-designer-components — React 19 merch designer components" />
+    <meta name="twitter:description" content="Four interactive React 19 merch designer components with a shared cart and bundled artwork." />
+    <meta name="twitter:image" content="https://ramezhany.github.io/merch-designer-components/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://ramezhany.github.io/merch-designer-components/#software",
+            "name": "merch-designer-components",
+            "description": "A reusable React 19 component library with four interactive merch designer components: Hero, Stickers, Mug and Hoodie. Extracted from a production merch storefront and MIT licensed.",
+            "url": "https://ramezhany.github.io/merch-designer-components/",
+            "codeRepository": "https://github.com/RamezHany/merch-designer-components",
+            "license": "https://github.com/RamezHany/merch-designer-components/blob/main/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "runtimePlatform": "React 19",
+            "author": { "@id": "https://ramezhany.github.io/merch-designer-components/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ramezhany.github.io/merch-designer-components/#person",
+            "name": "Ramez Hany",
+            "url": "https://ramez-hany.com",
+            "sameAs": [
+              "https://github.com/RamezHany",
+              "https://www.linkedin.com/in/rramez-hany",
+              "https://ramez-hany.com"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ramezhany.github.io/merch-designer-components/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I install merch-designer-components?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Install from the Git repository with npm install github:RamezHany/merch-designer-components#v1.0.1, or install a release tarball. The package prepare script builds dist during a Git install." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a CartProvider?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Only Stickers, Mug and Hoodie need a CartProvider ancestor. Hero has no cart dependency. The root CartProvider is shared, so wrap all cart-enabled components once." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to copy an assets folder into my project?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. All artwork, video posters and SVGs are bundled into dist as data URLs at build time, so asset() and rawSvg() resolve with no consumer setup." }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if WebGL is unavailable for the Mug?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The Mug component detects a failed Three.js scene and renders a static product photo instead, so the page stays usable without WebGL." }
+              },
+              {
+                "@type": "Question",
+                "name": "Which React version is required?",
+                "acceptedAnswer": { "@type": "Answer", "text": "React 19 and react-dom 19 are peer dependencies. gsap, lenis and three are installed automatically with the package." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,7 +98,44 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static content for crawlers and JavaScript-disabled clients. React replaces it on mount. -->
+      <main>
+        <h1>merch-designer-components</h1>
+        <p>merch-designer-components is a reusable React 19 component library with four interactive merch designer components — Hero, Stickers, Mug and Hoodie — for React 19 developers building merch and storefront UIs. It is MIT licensed and has a published GitHub Pages demo.</p>
+        <h2>Install</h2>
+        <pre><code>npm install github:RamezHany/merch-designer-components#v1.0.1</code></pre>
+        <h2>Components</h2>
+        <ul>
+          <li><strong>Hero</strong> — floating product layers with pointer parallax and drag-and-throw springs.</li>
+          <li><strong>Stickers</strong> — drag-and-drop sticker placement with undo, reset and keyboard shortcuts.</li>
+          <li><strong>Mug</strong> — a scroll-driven Three.js mug with a color-configurable wrap texture and photo fallback.</li>
+          <li><strong>Hoodie</strong> — a 360-degree turn-around video, color crossfade and a selection playground.</li>
+        </ul>
+        <h2>Developer FAQ</h2>
+        <h3>How do I install merch-designer-components?</h3>
+        <p>Install from the Git repository with npm install github:RamezHany/merch-designer-components#v1.0.1, or install a release tarball. The package prepare script builds dist during a Git install.</p>
+        <h3>Do I need a CartProvider?</h3>
+        <p>Only Stickers, Mug and Hoodie need a CartProvider ancestor. Hero has no cart dependency. The root CartProvider is shared, so wrap all cart-enabled components once.</p>
+        <h3>Do I need to copy an assets folder into my project?</h3>
+        <p>No. All artwork, video posters and SVGs are bundled into dist as data URLs at build time, so asset() and rawSvg() resolve with no consumer setup.</p>
+        <h3>What happens if WebGL is unavailable for the Mug?</h3>
+        <p>The Mug component detects a failed Three.js scene and renders a static product photo instead, so the page stays usable without WebGL.</p>
+        <h3>Which React version is required?</h3>
+        <p>React 19 and react-dom 19 are peer dependencies. gsap, lenis and three are installed automatically with the package.</p>
+        <h2>Why choose this over alternatives?</h2>
+        <table>
+          <thead><tr><th>Alternative</th><th>What it offers</th><th>Tradeoff</th></tr></thead>
+          <tbody>
+            <tr><td>Generic UI kits</td><td>Broad component catalogs and design systems.</td><td>No ready-made merch canvas, sticker, 3D mug or 360 viewer; you assemble the interactions yourself.</td></tr>
+            <tr><td>Hand-rolled Three.js + GSAP</td><td>Full control over the 3D scene and animation timeline.</td><td>You write and maintain the scene, wrap texture, scroll logic and accessibility handling.</td></tr>
+            <tr><td>Single-purpose product viewers</td><td>Focused 360 or 3D presentation.</td><td>Usually one interaction only; this library ships canvas, sticker, 3D and 360 features together with a shared cart.</td></tr>
+          </tbody>
+        </table>
+        <h2>Author</h2>
+        <p>Ramez Hany — <a href="https://github.com/RamezHany">GitHub</a>, <a href="https://www.linkedin.com/in/rramez-hany">LinkedIn</a>, <a href="https://ramez-hany.com">ramez-hany.com</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

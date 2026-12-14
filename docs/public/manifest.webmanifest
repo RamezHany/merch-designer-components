@@ -1,0 +1,17 @@
+{
+  "name": "merch-designer-components documentation",
+  "short_name": "merch-components",
+  "description": "Documentation and live showcase for the merch-designer-components React 19 component library.",
+  "start_url": "/merch-designer-components/",
+  "scope": "/merch-designer-components/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#2E7CFF",
+  "icons": [
+    {
+      "src": "/merch-designer-components/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

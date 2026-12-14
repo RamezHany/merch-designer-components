@@ -537,3 +537,23 @@ body {
   border-color: #ea4aaa;
   color: #ffd0ea;
 }
+
+.docs-faq {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rh-border);
+}
+
+.docs-faq:last-child {
+  border-bottom: 0;
+}
+
+.docs-faq h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--rh-text);
+}
+
+.docs-faq p {
+  margin: 0;
+  color: var(--rh-text-muted);
+}

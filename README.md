@@ -12,7 +12,10 @@
 ![Version](https://img.shields.io/github/v/tag/RamezHany/merch-designer-components?style=flat-square&label=version&color=2E7CFF)
 ![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=eae2cc)
 
-A reusable React 19 component library extracted from a production merch storefront.
+merch-designer-components is a reusable React 19 component library with four interactive merch
+designer components — Hero, Stickers, Mug and Hoodie — for React 19 developers building merch and
+storefront UIs. It is MIT licensed, bundles all artwork, shares one cart across cart-enabled
+components, and has a published [GitHub Pages demo](https://ramezhany.github.io/merch-designer-components/).
 It packages four interactive "designer" features that focus on drawing on, sticking to, and
 viewing products:
 
@@ -212,6 +215,46 @@ TypeScript declarations (`dist/index.d.ts`), and subpath bundles in `dist/`. `re
 - All artwork is bundled into `dist` (see "Assets" above); `docs/assets/` holds the source artwork
   used by the documentation showcase and the library build.
 - UI copy in the components uses neutral English demo content (Demo Store).
+
+## Frequently asked questions
+
+### How do I install merch-designer-components?
+
+Install from the Git repository with `npm install github:RamezHany/merch-designer-components#v1.0.1`,
+or install a release tarball. The package `prepare` script builds `dist/` during a Git install.
+
+### Do I need a CartProvider?
+
+Only `Stickers`, `Mug` and `Hoodie` need a `CartProvider` ancestor. `Hero` has no cart dependency.
+The root `CartProvider` is shared, so wrap all cart-enabled components once.
+
+### Do I need to copy an assets folder into my project?
+
+No. All artwork, video posters and SVGs are bundled into `dist` as data URLs at build time, so
+`asset()` and `rawSvg()` resolve with no consumer setup.
+
+### What happens if WebGL is unavailable for the Mug?
+
+The `Mug` component detects a failed Three.js scene and renders a static product photo instead, so
+the page stays usable without WebGL.
+
+### Which React version is required?
+
+React 19 and react-dom 19 are peer dependencies. `gsap`, `lenis` and `three` are installed
+automatically with the package.
+
+## Why choose this over alternatives?
+
+| Alternative | What it offers | Tradeoff |
+|---|---|---|
+| Generic UI kits | Broad component catalogs and design systems. | No ready-made merch canvas, sticker, 3D mug or 360 viewer; you assemble the interactions yourself. |
+| Hand-rolled Three.js + GSAP | Full control over the 3D scene and animation timeline. | You write and maintain the scene, wrap texture, scroll logic and accessibility handling. |
+| Single-purpose product viewers | Focused 360 or 3D presentation. | Usually one interaction only; this library ships canvas, sticker, 3D and 360 features together with a shared cart. |
+
+## Author
+
+Ramez Hany — [GitHub](https://github.com/RamezHany), [LinkedIn](https://www.linkedin.com/in/rramez-hany),
+[ramez-hany.com](https://ramez-hany.com).
 
 ## License
 

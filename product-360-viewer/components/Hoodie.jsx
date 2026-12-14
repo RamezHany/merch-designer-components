@@ -86,6 +86,8 @@ export default function Hoodie() {
                 key={c.id}
                 src={asset(p.image(c.id))}
                 alt={`Everyday Hoodie in ${c.name}`}
+                width="800"
+                height="1000"
                 className={c.id === color && !turning ? 'is-on' : ''}
                 loading="lazy"
               />

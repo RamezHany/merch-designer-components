@@ -15,6 +15,17 @@ const LAYERS = [
   { id: 'typing', file: 'typing.sticker', src: 'print/sticker-typing.svg', to: 'stickers', label: 'Typing Sticker', sticker: true, d: [30, 90, 10], m: [46, 92, 23], rot: 4, depth: 1.3 },
 ]
 
+// Intrinsic sizes used for width/height attributes to avoid layout shift.
+const IMG_SIZE = {
+  'cutouts/tee.webp': [700, 720],
+  'cutouts/hoodie.webp': [700, 760],
+  'cutouts/mug.webp': [560, 560],
+  'print/sticker-aaa.svg': [333, 373],
+  'print/sticker-key-enter.svg': [433, 313],
+  'print/sticker-key-cmdz.svg': [313, 313],
+  'print/sticker-typing.svg': [413, 283],
+}
+
 const K = 70 // spring stiffness
 const C = 9 // damping (a little bouncy on purpose)
 
@@ -267,7 +278,13 @@ export default function Hero({ ready }) {
             data-cursor="Drag"
           >
             <div className="layer__in">
-              <img src={asset(l.src)} alt="" draggable={false} />
+              <img
+                src={asset(l.src)}
+                alt={l.label}
+                width={IMG_SIZE[l.src]?.[0] || 700}
+                height={IMG_SIZE[l.src]?.[1] || 600}
+                draggable={false}
+              />
               <div className="layer__sel" aria-hidden="true">
                 <i /><i /><i /><i />
                 <span />
@@ -287,11 +304,11 @@ export default function Hero({ ready }) {
 
       <div className="hero__copy">
         <span className="eyebrow hero__eyebrow">Demo Store · Drop 01</span>
-        <h1 className="hero__title">
+        <h2 className="hero__title">
           <span className="line"><span>Merch built for</span></span>
           <span className="line"><span>people who design</span></span>
           <span className="line"><span>and <mark>ship fast</mark>.</span></span>
-        </h1>
+        </h2>
         <p className="hero__sub">Four interactive pieces crafted for builders and designers.{' '}
           <span className="only-fine">Grab any piece and toss it.</span>
           <span className="only-touch">Tap any piece to inspect.</span>

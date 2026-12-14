@@ -1,0 +1,33 @@
+# merch-designer-components
+
+> A reusable React 19 component library with four interactive merch designer components:
+> Hero, Stickers, Mug and Hoodie. Extracted from a production merch storefront, MIT licensed.
+
+This library is for React 19 developers building merch, storefront and product-customizer UIs
+who want drop-in interactive components with an optional shared cart and a bundled stylesheet.
+
+## Install
+
+npm install github:RamezHany/merch-designer-components#v1.0.1
+
+## Exports
+
+- Hero — floating product layers with pointer parallax and drag-and-throw springs
+- Stickers — drag-and-drop sticker placement with undo, reset and keyboard shortcuts
+- Mug — scroll-driven Three.js mug with a color-configurable wrap texture and photo fallback
+- Hoodie — 360-degree turn-around video, color crossfade and a selection playground
+- CartProvider / useCart — one shared cart context for the three cart-enabled components
+
+## Links
+
+- Canonical documentation: https://ramezhany.github.io/merch-designer-components/
+- Repository: https://github.com/RamezHany/merch-designer-components
+- Issues: https://github.com/RamezHany/merch-designer-components/issues
+- License: https://github.com/RamezHany/merch-designer-components/blob/main/LICENSE
+
+## Author
+
+Ramez Hany
+- https://github.com/RamezHany
+- https://www.linkedin.com/in/rramez-hany
+- https://ramez-hany.com
