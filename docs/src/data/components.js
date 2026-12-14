@@ -1,8 +1,17 @@
+// package.json is the single source of truth for the version used in every
+// install snippet, badge and footer. Vite resolves this JSON import from the
+// repository root (docs/ is the Vite root).
+import pkg from '../../../package.json'
+
+export const VERSION = pkg.version
+export const VERSION_TAG = `v${VERSION}`
+export const REPOSITORY_URL = pkg.repository.url.replace(/\.git$/, '')
+
 export const INSTALL_TARBALL =
-  'npm install https://github.com/RamezHany/merch-designer-components/releases/download/v1.0.1/merch-designer-components-1.0.1.tgz'
+  `npm install ${REPOSITORY_URL}/releases/download/${VERSION_TAG}/merch-designer-components-${VERSION}.tgz`
 
 export const INSTALL_GIT =
-  'npm install github:RamezHany/merch-designer-components#v1.0.1'
+  `npm install github:RamezHany/merch-designer-components#${VERSION_TAG}`
 
 export const ROOT_EXAMPLE = `import {
   Hero,

@@ -11,40 +11,47 @@ Interactive hero: floating layers, pointer parallax, drag-and-throw with springs
 - A wandering peer cursor selects and nudges layers.
 - Intro animation reveals the headline and layers once the loader has finished.
 
-## Files
+## Install and usage
+
+Install the package as described in the [root README](../README.md#install), then import the named
+export and the bundled stylesheet:
+
+```jsx
+import { Hero } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<Hero ready={true} />
+```
+
+`react` and `react-dom` are peer dependencies; `gsap` and `lenis` are installed with the package.
+All layer artwork is bundled into `dist`, so you do not need to supply an `assets/` folder. `Hero`
+has no cart dependency.
+
+Props:
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `ready` | `boolean` | No | Gates the intro animation. Pass `true` once your preloader has finished. |
+
+## Source files
 
 | File | Role |
 |---|---|
-| `components/Hero.jsx` | The canvas engine + intro animation + markup. |
-| `components/go.js` | `go(e, id)` helper extracted from `Header.jsx` for self-containment. |
-| `lib/assets.js` | Resolves layer artwork. |
+| `components/Hero.jsx` | The canvas engine, intro animation and markup. |
+| `components/go.js` | `go(e, id)` helper for self-contained CTA navigation. |
+| `lib/assets.js` | Thin adapter for the canonical resolver in `shared/assets.js`. |
 | `lib/scroll.js` | `gsap`, `ScrollTrigger`, `reducedMotion`, `scrollToId`. |
-| `styles.css` | Full design-system CSS. |
+| `styles.css` | Design-system CSS (published as `merch-designer-components/styles.css`). |
 
-## Required npm packages
+## Advanced: source extraction
 
-- `react`, `react-dom`
-- `gsap`, `lenis`
-
-## Environment variables
-
-None.
-
-## Entry points / props
-
-- `Hero({ ready })` — `ready` gates the intro animation (pass `true` when your preloader is done).
-
-## Wiring
-
-1. Copy this folder into your React + Vite project.
-2. Install `react`, `react-dom`, `gsap`, `lenis`.
-3. Provide a top-level `/assets` folder with `cutouts/*` and `print/*` artwork (or adapt `lib/assets.js`).
-4. Provide a `CartProvider`? No — this feature has no cart dependency.
-5. Import `styles.css`.
-6. Render `<Hero ready={true} />` inside a page that also has target section ids.
+Copying this folder out of the repository is possible but not the supported path. The adapters
+resolve shared modules from `shared/` and rely on the repository Vite config; the artwork lives in
+`docs/assets/` and is inlined into `dist` at build time. See the root README "Assets" section for
+the bundled asset list and limits.
 
 ## Notes
 
-- Bespoke to the merch artwork and `LAYERS` constants at the top of `Hero.jsx`; edit those to change the layers.
-- The `go` helper is the only extraction adjustment (originally from `Header.jsx`).
+- The `LAYERS` constants at the top of `Hero.jsx` are bespoke to the merch artwork; edit them to
+  change the layers.
 - UI copy is English demo content; see `Hero.jsx`.

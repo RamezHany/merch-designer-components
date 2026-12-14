@@ -12,7 +12,10 @@ import {
   COMPONENT_LIST,
   INSTALL_GIT,
   INSTALL_TARBALL,
+  REPOSITORY_URL,
   ROOT_EXAMPLE,
+  VERSION,
+  VERSION_TAG,
 } from './data/components.js'
 
 const ROUTES = ['overview', 'hero', 'stickers', 'mug', 'hoodie']
@@ -241,7 +244,7 @@ export default function App() {
           >
             <span className="docs-monogram" aria-hidden="true">RH</span>
             <span>merch-designer-components</span>
-            <span className="docs-version">v1.0.1</span>
+            <span className="docs-version">{VERSION_TAG}</span>
           </button>
 
           <div className="docs-links">
@@ -290,13 +293,13 @@ export default function App() {
 
       <footer className="docs-footer">
         <div className="docs-footer__inner">
-          <span>RH · Ramez Hany · merch-designer-components v1.0.1</span>
+          <span>RH · Ramez Hany · merch-designer-components {VERSION_TAG}</span>
           <a
-            href="https://github.com/RamezHany/merch-designer-components/releases/tag/v1.0.1"
+            href={`${REPOSITORY_URL}/releases/tag/${VERSION_TAG}`}
             target="_blank"
             rel="noreferrer"
           >
-            GitHub Release v1.0.1
+            GitHub Release {VERSION_TAG}
           </a>
         </div>
       </footer>

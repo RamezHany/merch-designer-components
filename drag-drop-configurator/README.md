@@ -7,40 +7,47 @@ Drag stickers onto a laptop lid with undo/reset, keyboard shortcuts, and an on-l
 - Drag-and-drop placement with responsive layouts (wide vs. tall).
 - Undo (`⌘Z`), reset (`Esc`), and buy (`Enter`) via real keys while the section is in view.
 - A counter shows how many stickers are on the lid.
-- The buy action adds the pack to the cart.
+- The buy action adds the pack to the shared cart.
 
-## Files
+## Install and usage
+
+Install the package as described in the [root README](../README.md#install), then import the named
+exports and the bundled stylesheet. `Stickers` needs a `CartProvider` ancestor:
+
+```jsx
+import { Stickers, CartProvider } from 'merch-designer-components'
+import 'merch-designer-components/styles.css'
+
+<CartProvider>
+  <Stickers />
+</CartProvider>
+```
+
+`react` and `react-dom` are peer dependencies; `gsap`, `lenis` and `three` are installed with the
+package. All sticker SVGs are bundled into `dist`, so no `assets/` folder is needed. The root
+`CartProvider` is shared with `Mug` and `Hoodie`; wrap all of them once.
+
+`Stickers` takes no props.
+
+## Source files
 
 | File | Role |
 |---|---|
 | `components/Stickers.jsx` | The configurator. |
-| `lib/assets.js` | Resolves sticker SVGs. |
-| `lib/cart.jsx` | Add-to-cart for the sticker pack. |
+| `lib/assets.js` | Thin adapter for the canonical resolver in `shared/assets.js`. |
+| `lib/cart.jsx` | Thin adapter for the shared cart in `shared/cart.jsx`. |
 | `lib/data.js` | `products.stickers`, `stickers`, `CURRENCY`. |
-| `styles.css` | Full design-system CSS. |
+| `styles.css` | Design-system CSS (published as `merch-designer-components/styles.css`). |
 
-## Required npm packages
+## Advanced: source extraction
 
-- `react`, `react-dom`
-
-## Environment variables
-
-None.
-
-## Entry points / props
-
-- `Stickers` — no props (reads `stickers` and `products.stickers` from `lib/data.js`).
-
-## Wiring
-
-1. Copy this folder into your React + Vite project.
-2. Install `react` and `react-dom`.
-3. Provide a top-level `/assets` folder with `print/sticker-*.svg` (or adapt `lib/assets.js`).
-4. Provide `lib/data.js` with `stickers` and `products.stickers`, and a `CartProvider` ancestor.
-5. Import `styles.css`.
-6. Render `<Stickers />`.
+Copying this folder out of the repository is possible but not the supported path. The cart and
+asset adapters resolve shared modules from `shared/`, and the artwork lives in `docs/assets/` and is
+inlined into `dist` at build time. See the root README "Assets" section for the bundled asset list
+and limits.
 
 ## Notes
 
-- The layout constants (`LAYOUTS`, `TILT`) are bespoke to six stickers; the drag + undo + keyboard pattern is the reusable part.
+- The layout constants (`LAYOUTS`, `TILT`) are bespoke to six stickers; the drag + undo + keyboard
+  pattern is the reusable part.
 - UI copy is English demo content; see `lib/data.js` and `Stickers.jsx`.
