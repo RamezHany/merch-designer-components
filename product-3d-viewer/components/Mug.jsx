@@ -147,7 +147,7 @@ export default function Mug() {
       <div className="mug__pin">
         <div className="mug__stage">
           <canvas ref={canvas} hidden={fallback} data-cursor="Rotate" aria-label="Interactive 3D mug, drag to rotate" />
-          {fallback && <img src={asset(p.image(color))} alt={`Ceramic Mug in ${p.colors.find((c) => c.id === color).name}`} />}
+          {fallback && <img src={asset(p.image(color))} alt={`Ceramic Mug in ${p.colors.find((c) => c.id === color).name}`} width="800" height="1000" />}
           {!fallback && <span className="mug__drag">DRAG TO TURN · SCROLL TO DRINK</span>}
         </div>
 

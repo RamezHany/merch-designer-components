@@ -170,7 +170,7 @@ export default function Stickers() {
               aria-label={s.label}
               data-cursor="Drag"
             >
-              <img src={asset(s.file)} alt="" draggable={false} />
+              <img src={asset(s.file)} alt={s.label} width={s.w} height={s.h} draggable={false} />
             </div>
           )
         })}

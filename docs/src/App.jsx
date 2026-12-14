@@ -17,8 +17,10 @@ import {
   VERSION,
   VERSION_TAG,
 } from './data/components.js'
+import { COMPARISON, FAQ } from './content.js'
 
 const ROUTES = ['overview', 'hero', 'stickers', 'mug', 'hoodie']
+const SITE_TITLE = 'merch-designer-components — React 19 merch designer components'
 
 function readRoute() {
   const hash = window.location.hash.replace(/^#/, '').toLowerCase()
@@ -169,8 +171,10 @@ function OverviewPage({ onSelect }) {
           <span className="docs-kicker">RH · React 19 Component Library</span>
           <h1 className="docs-title">merch-designer-components</h1>
           <p className="docs-subtitle">
-            Four interactive React merch designer components — Hero, Stickers, Mug, and Hoodie —
-            extracted from a production merch storefront with a unified root CartProvider and bundled stylesheet.
+            merch-designer-components is a reusable React 19 component library with four interactive
+            merch designer components — Hero, Stickers, Mug, and Hoodie — for React 19 developers
+            building merch and storefront UIs. It is MIT licensed, bundles all artwork, shares one
+            cart, and has a live demo on GitHub Pages.
           </p>
         </header>
 
@@ -208,6 +212,36 @@ function OverviewPage({ onSelect }) {
             ))}
           </div>
         </section>
+
+        <section className="docs-section">
+          <h2>Frequently asked questions</h2>
+          {FAQ.map((item) => (
+            <div className="docs-faq" key={item.q}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="docs-section">
+          <h2>Why choose this over alternatives?</h2>
+          <div className="docs-table-wrap">
+            <table className="docs-table">
+              <thead>
+                <tr><th>Alternative</th><th>What it offers</th><th>Tradeoff</th></tr>
+              </thead>
+              <tbody>
+                {COMPARISON.map((row) => (
+                  <tr key={row.alternative}>
+                    <td>{row.alternative}</td>
+                    <td>{row.offers}</td>
+                    <td>{row.tradeoff}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </div>
   )
@@ -223,6 +257,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    document.title = route === 'overview' ? SITE_TITLE : `${COMPONENTS[route].name} — merch-designer-components`
     window.scrollTo(0, 0)
     const id = requestAnimationFrame(() => ScrollTrigger.refresh())
     return () => cancelAnimationFrame(id)
@@ -293,7 +328,11 @@ export default function App() {
 
       <footer className="docs-footer">
         <div className="docs-footer__inner">
-          <span>RH · Ramez Hany · merch-designer-components {VERSION_TAG}</span>
+          <span>
+            RH · <a href="https://ramez-hany.com">Ramez Hany</a> · merch-designer-components {VERSION_TAG} ·{' '}
+            <a href="https://github.com/RamezHany">GitHub</a> ·{' '}
+            <a href="https://www.linkedin.com/in/rramez-hany">LinkedIn</a>
+          </span>
           <a
             href={`${REPOSITORY_URL}/releases/tag/${VERSION_TAG}`}
             target="_blank"
